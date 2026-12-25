@@ -1,11 +1,19 @@
 # Changelog — WR-Sensor (proyecto)
 
 > Registro de cambios **del proyecto** WR-Sensor, pensado para lectura externa.
-> El `CHANGELOG.md` de la raíz pertenece al **frame SDD-GL** (0.1.0 → 0.3.0, las herramientas de
+> El `CHANGELOG.md` de la raíz pertenece al **frame SDD-GL** (0.1.0 → 0.7.0, las herramientas de
 > Gate/Loop), no a este proyecto: acá se registran los work items resueltos con su Contract, su
 > auditoría Glass Box y las suites que los respaldan.
 > Formato inspirado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/), fechas ISO-8601.
 > Índice de estado vigente: [`docs/ESTADO-SDD.md`](ESTADO-SDD.md) · decisiones: [`docs/DECISIONES.md`](DECISIONES.md).
+
+## [Sin versión] — 2026-12-25 — Frame SDD-GL 0.4.0 → 0.7.0
+
+Solo herramientas de proceso: no cambia código ni tests de los servicios.
+
+- Orquestadores, `protocol/`, agentes, skills, comandos y servidor MCP al día con SDD-GL 0.7.0.
+- Los contracts en `DRAFT` ahora piden `## User Story` y los supuestos resueltos, con un máximo de
+  7 BR, 8 AC, 5 AF y 9 pasos.
 
 ## [FEAT-0019] — 2026-10-26 — Credenciales dev, README bilingüe y registro de decisiones
 

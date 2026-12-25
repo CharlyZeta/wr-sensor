@@ -13,7 +13,7 @@
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1%20WebFlux-green?style=flat-square" alt="Spring Boot 4.1" />
   <img src="https://img.shields.io/badge/TimescaleDB-Time%20Series-blue?style=flat-square" alt="TimescaleDB" />
   <img src="https://img.shields.io/badge/RabbitMQ-Reactor-orange?style=flat-square" alt="RabbitMQ" />
-  <img src="https://img.shields.io/badge/SDD--GL-v0.4.0-purple?style=flat-square" alt="SDD-GL v0.4.0" />
+  <img src="https://img.shields.io/badge/SDD--GL-v0.7.0-purple?style=flat-square" alt="SDD-GL v0.7.0" />
 </p>
 
 Plataforma de monitoreo de altura de agua (ríos Paraná y Salado, Santa Fe) desarrollada
@@ -230,7 +230,7 @@ en runtime — nunca hay password en claro en la base.
 
 ## 6. Nota sobre el frame SDD-GL
 
-Frame **SDD-GL v0.4.0** instalado en el repo (protocolos EXPRESS/STRICT, Glass Box
+Frame **SDD-GL v0.7.0** instalado en el repo (protocolos EXPRESS/STRICT, Glass Box
 en `.sdd/runs/`, servidor MCP en `mcp/server.js`, orquestadores `CLAUDE.md`/`AGENTS.md`, skills en `.agents/skills/`,
 presets y spec MCP en `mcp/`). Autor: [CharlyZeta/SDD-GL](https://github.com/CharlyZeta/SDD-GL).
 

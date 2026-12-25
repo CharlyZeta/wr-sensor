@@ -2,7 +2,7 @@
 name: sdd-fix
 description: >
   Use this skill to start a bugfix work item in SDD-GL. Creates a minimal Contract in contracts/
-  with Status: DRAFT and Mode: GATE, structured around Reproduction Steps, Current Behavior,
+  with Status: DRAFT and Mode: GATE, structured around a User Story, Reproduction Steps, Current Behavior,
   Expected Behavior, and a single AC-001 that fails today and passes after the fix.
   Use when the user mentions a bug, regression, error, or unexpected behavior to fix.
   Do NOT use for new features — use sdd-feature instead.
@@ -19,62 +19,30 @@ triggers:
 # SDD-GL — /sdd-fix (Antigravity)
 
 ## Purpose
-Start a FIX work item. Minimal Gate — only requires Reproduction Steps and AC-001.
+Start a FIX work item. Minimal Gate — User Story, Reproduction Steps and AC-001.
 
 ## Steps
 
-1. Count existing `FIX-*.md` files in `contracts/` → next ID is FIX-XXXX
-2. Create `contracts/FIX-XXXX.md` using the template below
-3. Populate `Intent` with the bug description
-4. Leave Reproduction Steps, Current Behavior, Expected Behavior, and AC-001 for the human
-5. Report to user with minimal checklist
-
-## Contract template (FIX)
-
-```markdown
-# CONTRACT: [bug description]
-# ID: FIX-XXXX
-# Status: DRAFT
-# Mode: GATE
-# Gate-Mode: EXPRESS
-
-## Intent
-[Bug description and expected behavior]
-
-## Reproduction Steps
-1.
-2.
-3.
-
-## Current Behavior
-[What happens today]
-
-## Expected Behavior
-[What should happen]
-
-## Business Rules
-<!-- Only if the bug involves a business rule violation -->
-
-## Acceptance Criteria
-- AC-001: GIVEN [state that triggers the bug] WHEN [action] THEN [correct result]
-<!-- This test must FAIL today and PASS after the fix -->
-
-## Ambiguity Log
-- [ ]
-
-## Completion Map
-(built by Loop when Mode changes to LOOP)
-```
+1. Create the contract with the core, which assigns the ID and the current structure:
+   `sdd new "bug description" --type FIX` (or the MCP tool `sdd_create_contract`).
+   If the project numbers by area, add `--area UI` → `FIX-UI-001`.
+   If neither is available → tell the user to run `npm install -g sdd-gl` and stop. Never write
+   the contract by hand: the structure the Gate requires lives in the core.
+2. Fill in only what the description states. Record each inference as `- [ ] AS-XX` in
+   `Inferred Assumptions`.
+3. Report to the user with the minimal checklist, and stop.
 
 ## Key differences from FEAT
 
-| Element            | FEAT              | FIX                          |
-|--------------------|-------------------|------------------------------|
-| Use Case           | Required          | Not required                 |
-| Alternative Flows  | Recommended       | Omit unless relevant         |
-| Business Rules     | Required          | Only if rule-related bug     |
-| Min. AC            | N criteria        | 1 AC-001 mandatory           |
-| Gate steps         | Multiple          | One (AC-001 approval)        |
+| Element            | FEAT                    | FIX                          |
+|--------------------|-------------------------|------------------------------|
+| User Story         | Exactly one goal        | Required, no single-goal lint |
+| Use Case           | Required                | Not required                 |
+| Reproduction Steps | Not applicable          | At least 3 steps             |
+| Alternative Flows  | At least 1 or "ninguno" | Omit unless relevant         |
+| Business Rules     | Required                | Only if rule-related bug     |
+| Min. AC            | 1 AC-XXX                | 1 AC-XXX                     |
+| Gate steps         | Multiple (STRICT)       | One (EXPRESS)                |
 
 ## Output to user
 
@@ -82,11 +50,17 @@ Start a FIX work item. Minimal Gate — only requires Reproduction Steps and AC-
 ✅ Contract created: contracts/FIX-XXXX.md
 
 📋 Quick fix — complete only:
+   - [ ] User Story
    - [ ] Reproduction Steps (3 steps minimum)
    - [ ] AC-001: GIVEN [buggy state] WHEN [action] THEN [correct result]
+         (must fail today and pass after the fix)
 
-⏸️  When ready: change Status: APPROVED and Mode: LOOP
+🔎 Check with: sdd validate FIX-XXXX
+⏸️  When ready: sdd approve FIX-XXXX --yes
 ```
+
+Approval is a human decision: run `sdd approve` only after an explicit yes from the human for
+that contract.
 
 ## What this skill does NOT do
 - Reproduce the bug or search for its root cause

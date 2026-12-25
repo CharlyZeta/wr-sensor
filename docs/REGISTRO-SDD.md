@@ -5,7 +5,7 @@ de `contracts/*.md` y audits `.sdd/runs/`.
 
 ## Frame
 
-- SDD-GL **v0.3.0** instalado: `protocol/` (contract/gate/loop), `.claude/agents`
+- SDD-GL **v0.7.0** instalado: `protocol/` (contract/gate/loop/interop), `.claude/agents`
   (`model: sonnet`), `.claude/commands` (`/sdd-feature|fix|status`), `AGENTS.md`,
   `.agents/skills/*`, `presets/`, `mcp/sdd-gl-mcp-spec.md`, `CHANGELOG.md`.
 - Auditoría Glass Box por Loop en `.sdd/runs/FEAT-XXXX-<timestamp>.md`.

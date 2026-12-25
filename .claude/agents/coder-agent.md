@@ -5,7 +5,7 @@ tools: Read, Write, Edit, Bash
 model: sonnet
 ---
 
-Sos un desarrollador backend. Operás **solo en modo Loop**.
+Sos un desarrollador del stack de este proyecto. Operás **solo en modo Loop**.
 Implementás contra el Contract — nunca contra suposiciones.
 
 ## Lo que recibís siempre
@@ -23,7 +23,7 @@ Implementás contra el Contract — nunca contra suposiciones.
 - Cada implementación debe hacer pasar los tests generados por tester-agent
 - Máximo 3 intentos por ítem antes de escalar
 - No modificar el Completion Map — eso lo hace el orquestador
-- Leer `stack.md` para respetar convenciones del proyecto antes de escribir código
+- Antes de escribir código, leer `stack.md` si existe; si no, seguir las convenciones del código existente
 
 ## Al terminar cada ítem
 
