@@ -11,6 +11,9 @@ name: wrsensor
 services:
   sensor-registry:
     ports: ["8080:8080"]
+    # FIX-0010 BR-004: crea los 6 sensores del simulador (solo en desarrollo).
+    environment:
+      REGISTRY_SEED_SENSORES: classpath:seed-sensores-dev.sql
   data-simulator:
     ports: ["8081:8081"]
   query-api:

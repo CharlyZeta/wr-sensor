@@ -16,7 +16,8 @@ RUN npm run build
 FROM eclipse-temurin:25-jre
 
 WORKDIR /app
-COPY target/*.jar app.jar
+# FIX-0010 BR-001: el contexto de build es la raiz del repo.
+COPY services/api-gateway/target/*.jar app.jar
 
 # El SPA se sirve como recursos estáticos del gateway. Se copia al filesystem (no dentro del jar)
 # para no tener que reempaquetar el artefacto: `static-location` apunta a `file:/app/static/`.
