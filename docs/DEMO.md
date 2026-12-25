@@ -22,7 +22,7 @@ What makes it real rather than a toy is five decisions you cannot see in the ani
    forgetting.
 3. **It survives a broker outage.** If the message broker fails, ingestion retries with growing
    backoff and keeps anything it could not deliver for a later attempt.
-4. **It does not lie about its state.** Every service exposes whether it is healthy; the repo's
+4. **It does not lie about its state.** Ingestion exposes the state of its link to the sensor registry; the repo's
    traffic light (CI) runs all 554 tests on every change, including those that need a real database
    and a real queue.
 5. **It can be audited.** Every feature has a contract written before the code, plus an execution
@@ -38,8 +38,8 @@ What makes it real rather than a toy is five decisions you cannot see in the ani
 | 4 | `sensor.alertas` → `alerting-service` | Only a real state change becomes an alert (hysteresis, not a bare threshold). |
 | 5 | `alerting-service` → `api-gateway`/SPA | The alert and the history reach the operator panel: map, 24 h series and live feed. |
 
-The **OBSERVABILITY** strip at the bottom is what a technical reviewer looks at first: per-service
-health, end-to-end correlation id, and the counters of the outbound queue and the dead-letter queue.
+The **OBSERVABILITY** strip at the bottom is what a technical reviewer looks at first: circuit breaker
+state, end-to-end correlation id, and the counters of the outbound queue and the dead-letter queue.
 
 ---
 
@@ -86,7 +86,6 @@ name) and its log under `.sdd/runs/`.
 
 | Signal | Where | What it tells you |
 |---|---|---|
-| Health | `GET /actuator/health` on each service | liveness/readiness, no guessing |
 | Correlation | `X-Correlation-Id` header (gateway → services) | one request, one end-to-end trace |
 | Outbound queue | `outbox_alerta` table (`estado`, `intentos`, `ultimo_error`) | pending alerts, retries and failures with cause |
 | Rejections | `queue.sensor.lecturas.dlq` + logs `[ingestion] lectura rechazada motivo=…` | what was rejected and why (nothing is dropped silently) |
