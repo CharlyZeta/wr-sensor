@@ -7,7 +7,7 @@ services:
     ports: ["5672:5672", "15672:15672"]
     environment:
       RABBITMQ_DEFAULT_USER: wrsensor
-      RABBITMQ_DEFAULT_PASS: wrsensor
+      RABBITMQ_DEFAULT_PASS: ${RABBIT_PASSWORD:-wrsensor}
     # FIX-0005 BR-009: el exchange type x-consistent-hash (particionamiento por sensorId)
     # viene incluido en la distribucion de RabbitMQ pero hay que habilitarlo explicitamente.
     volumes:
@@ -23,7 +23,7 @@ services:
     environment:
       POSTGRES_DB: wrsensor
       POSTGRES_USER: wrsensor
-      POSTGRES_PASSWORD: wrsensor
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-wrsensor}
     ports: ["5432:5432"]
     volumes: [pg-metadata:/var/lib/postgresql/data]
     healthcheck:
@@ -37,7 +37,7 @@ services:
     environment:
       POSTGRES_DB: wrsensor_ingestion
       POSTGRES_USER: wrsensor
-      POSTGRES_PASSWORD: wrsensor
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-wrsensor}
     ports: ["5433:5432"]
     volumes: [pg-timescale:/var/lib/postgresql/data]
     healthcheck:
@@ -63,11 +63,11 @@ services:
     environment:
       R2DBC_URL: r2dbc:postgresql://postgres-metadata:5432/wrsensor
       R2DBC_USER: wrsensor
-      R2DBC_PASS: wrsensor
+      R2DBC_PASS: ${DB_PASSWORD:-wrsensor}
       RABBIT_HOST: rabbitmq
       RABBIT_PORT: 5672
       RABBIT_USER: wrsensor
-      RABBIT_PASS: wrsensor
+      RABBIT_PASS: ${RABBIT_PASSWORD:-wrsensor}
       AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-wrsensor-dev-secret-2026-no-usar-en-prod}
     depends_on:
       postgres-metadata: { condition: service_healthy }
@@ -79,7 +79,7 @@ services:
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: wrsensor
-      SPRING_RABBITMQ_PASSWORD: wrsensor
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD:-wrsensor}
     depends_on:
       rabbitmq: { condition: service_healthy }
       sensor-registry: { condition: service_started }
@@ -89,11 +89,11 @@ services:
     environment:
       INGESTION_R2DBC_URL: r2dbc:postgresql://timescaledb:5432/wrsensor_ingestion
       R2DBC_USER: wrsensor
-      R2DBC_PASS: wrsensor
+      R2DBC_PASS: ${DB_PASSWORD:-wrsensor}
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: wrsensor
-      SPRING_RABBITMQ_PASSWORD: wrsensor
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD:-wrsensor}
       REGISTRY_URL: http://sensor-registry:8080
       REGISTRY_AUTH_EMAIL: viewer@wrsensor.local
       # FEAT-0019: credencial dev como placeholder; el seed (DevUserSeeder) usa el mismo valor.
@@ -113,7 +113,7 @@ services:
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: wrsensor
-      SPRING_RABBITMQ_PASSWORD: wrsensor
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD:-wrsensor}
     depends_on:
       rabbitmq: { condition: service_healthy }
 
@@ -124,11 +124,11 @@ services:
       # FIX-0010 BR-003: sin esto query-api se llama a si mismo (default localhost).
       REGISTRY_URL: http://sensor-registry:8080
       R2DBC_USER: wrsensor
-      R2DBC_PASS: wrsensor
+      R2DBC_PASS: ${DB_PASSWORD:-wrsensor}
       SPRING_RABBITMQ_HOST: rabbitmq
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: wrsensor
-      SPRING_RABBITMQ_PASSWORD: wrsensor
+      SPRING_RABBITMQ_PASSWORD: ${RABBIT_PASSWORD:-wrsensor}
       AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:-wrsensor-dev-secret-2026-no-usar-en-prod}
     depends_on:
       timescaledb: { condition: service_healthy }
