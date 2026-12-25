@@ -26,6 +26,16 @@ humana (HO-Gate) y luego un Loop autónomo de implementación + tests hasta
 
 ---
 
+## Verlo en movimiento
+
+![Circuito de datos y observabilidad de WR-Sensor](docs/assets/circuito-datos.gif)
+
+Una lectura, cinco etapas: sensor → broker → ingesta → TimescaleDB + outbox → alertas → panel del
+operador. **[Tour de 90 segundos](docs/DEMO.es.md)** — explicación sin jerga, mapa técnico y cómo
+correrlo · [English version](docs/DEMO.md).
+
+---
+
 ## Decisiones y trade-offs
 
 ### 1. Keyset pagination en lugar de OFFSET
@@ -125,6 +135,7 @@ Detalle completo: `docs/ARQUITECTURA.md` y decisiones en `docs/DECISIONES.md`.
 | Documento | Contenido |
 |---|---|
 | `docs/ARQUITECTURA.md` | Visión de sistema, contratos de mensajería y datos, decisiones por servicio |
+| `docs/DEMO.es.md` | **Tour de 90 segundos**: circuito animado, explicación sin jerga y mapa técnico |
 | `docs/API.md` | Endpoints por servicio: auth, códigos de error, ejemplos |
 | `docs/RUNBOOK.md` | Requisitos, build/test, credenciales dev, cómo correr e integrar |
 | `docs/DECISIONES.md` | Registro de decisiones (ADR) del ciclo SDD-GL |
