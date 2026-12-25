@@ -38,6 +38,7 @@
    └── FEAT-0018: CI real por servicio, wrapper y Quickstart reproducible [7/7 ✅]
    └── FEAT-0019: credenciales dev, README bilingüe y registro de decisiones [8/8 ✅]
    └── FIX-0010: flujo de punta a punta en el stack real y seed de sensores de desarrollo [21/21 ✅]
+   └── FEAT-0020: métricas de los servicios y tablero de observabilidad [22/22 ✅]
    └── FEAT-0010: data-simulator — generador de lecturas sintéticas [23/23 ✅]
    └── FEAT-0011: ingestion-service — consumo y severidad de lecturas [22/22 ✅]
    └── FEAT-0012: alerting-service — histéresis y notificación de alertas [22/22 ✅]
@@ -50,8 +51,8 @@
    └── FIX-0006: versionado del schema de sensor.lecturas (payload v1) [31/31 ✅]
    └── FIX-0007: resiliencia del lookup de config (timeouts, breaker, cache TTL) [30/30 ✅]
 
-Total: 29 contracts | 0 in Gate | 0 in Loop | 29 resolved
-Criterios de completitud: 603/603 ✅ en los 29 resueltos
+Total: 30 contracts | 0 in Gate | 0 in Loop | 30 resolved
+Criterios de completitud: 625/625 ✅ en los 30 resueltos
                          pendientes en Gate: ninguno
 ```
 
@@ -101,6 +102,7 @@ Criterios de completitud: 603/603 ✅ en los 29 resueltos
 | FEAT-0018 | **CI** — workflow por servicio + wrapper + Quickstart reproducible | 7/7 ✅ | `.github/workflows/maven-build.yml` · `.sdd/runs/FEAT-0018-20261023-190000.md` · `FEAT0018CiDocsTest` 7 |
 | FEAT-0019 | **Credenciales dev + README bilingüe + decisiones** | 8/8 ✅ | `README.md`/`README.es.md` · `.sdd/runs/FEAT-0019-20261026-124000.md` · `FEAT0019DocsTest` 7 |
 | FIX-0010 | **Flujo de punta a punta** — `api-gateway`, `data-simulator`, `query-api`, `alerting-service`, `sensor-registry` y Compose | 21/21 ✅ | ADR-0022 · `.sdd/runs/FIX-0010-20261225-212000.md` · `FIX0010DespliegueTest` 8 + `FIX0010ContratoIdsTest` 1 + `FIX0010SeedSensoresIT` 6 |
+| FEAT-0020 | **Métricas y tablero** — los 6 servicios, Compose, Prometheus y Grafana | 22/22 ✅ | ADR-0023 · `.sdd/runs/FEAT-0020-20261225-230000.md` · 41 unit + 10 IT |
 
 > Los conteos exactos de tests son **por módulo** (tabla siguiente): un mismo archivo de test puede
 > cubrir criterios de más de un contract, así que atribuir tests a un contract individual sería
@@ -111,13 +113,13 @@ Criterios de completitud: 603/603 ✅ en los 29 resueltos
 
 | Módulo | Unit | IT | Total |
 |---|---|---|---|
-| `sensor-registry` | 89 | 40 | 129 |
-| `data-simulator` | 20 | 1 | 21 |
-| `ingestion-service` | 88 | 33 | 121 |
-| `alerting-service` | 10 | 2 | 12 |
-| `query-api` | 33 | 8 | 41 |
-| `api-gateway` | 140 | 42 | 182 |
-| **Total** | **380** | **126** | **506** |
+| `sensor-registry` | 89 | 43 | 132 |
+| `data-simulator` | 23 | 1 | 24 |
+| `ingestion-service` | 102 | 40 | 142 |
+| `alerting-service` | 15 | 2 | 17 |
+| `query-api` | 39 | 8 | 47 |
+| `api-gateway` | 153 | 42 | 195 |
+| **Total** | **421** | **136** | **557** |
 | `web/` (SPA) | 63 | — | 63 |
 
 Cómo reproducirlo:

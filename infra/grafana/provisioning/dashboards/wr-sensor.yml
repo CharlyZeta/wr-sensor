@@ -1,0 +1,8 @@
+# FEAT-0020: carga los tableros versionados en infra/grafana/dashboards.
+apiVersion: 1
+providers:
+  - name: wr-sensor
+    type: file
+    allowUiUpdates: false
+    options:
+      path: /etc/grafana/dashboards

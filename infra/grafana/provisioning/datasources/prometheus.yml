@@ -1,0 +1,14 @@
+# FEAT-0020: datasource unico del tablero (uid fijo).
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: wrsensor-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      # Ventana minima de las tasas = 4 x 15s = 1 min: el simulador publica cada 30 s y con menos
+      # las lecturas por segundo caen a 0 entre tandas.
+      timeInterval: 15s

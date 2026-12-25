@@ -139,7 +139,7 @@ class FEAT0019DocsTest {
         assertThat(filasDeContratos(ingles))
                 .as("la tabla de work items del README en inglés lista los mismos contratos")
                 .isEqualTo(filasDeContratos(espanol))
-                .isEqualTo(29);
+                .isEqualTo(30);
 
         assertThat(ingles.split("img.shields.io", -1).length)
                 .as("la misma cantidad de badges en los dos idiomas")
