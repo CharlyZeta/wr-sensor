@@ -399,6 +399,19 @@ perdía puntos en tres señales de cómo trabaja una persona detrás.
   verdes con `localdev`.
 - **Evidencia**: `contracts/FEAT-0019.md` (8/8), auditoría `.sdd/runs/FEAT-0019-20261026-124000.md`.
 
+### 2r. `FIX-0010` (RESOLVED 2026-12-25) — Flujo de punta a punta en el stack real
+
+- **Hallazgo**: con el Compose real, ninguna lectura del simulador se guardaba. Había 4 fallas: la
+  imagen del gateway no se construía, 3 servicios escuchaban en 8080, `query-api` no tenía
+  `REGISTRY_URL` y los ids del simulador no existían en el registry.
+- **Corrección**: configuración y un seed SQL de desarrollo, apagado por default. Sin cambios en el
+  código Java de producción.
+- **Verificación en el stack limpio**: 18 lecturas publicadas, 18 guardadas, 6 sensores en el resumen
+  por el gateway y DLQ en 0. Antes del fix: 18 publicadas, 0 guardadas.
+- **Suites**: 380 unit + 126 IT = **506 backend** + 63 SPA = **569**.
+- **Pendiente recomendado**: un job de CI que construya las imágenes y levante el Compose.
+- **Evidencia**: `contracts/FIX-0010.md`, auditoría `.sdd/runs/FIX-0010-20261225-212000.md`.
+
 ---
 
 ## 3. Pendiente — tabla detallada para continuar

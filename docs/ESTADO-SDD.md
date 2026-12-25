@@ -2,7 +2,7 @@
 
 > Dashboard generado con el comando `/sdd-status` del frame SDD-GL, **persistido para análisis
 > externo**. Fuente de verdad: los headers y Completion Maps de `contracts/*.md`.
-> Última actualización: **2026-10-01** · changelog del proyecto: [`docs/CHANGELOG.md`](CHANGELOG.md) ·
+> Última actualización: **2026-12-25** · changelog del proyecto: [`docs/CHANGELOG.md`](CHANGELOG.md) ·
 > registro detallado: [`docs/REGISTRO-SDD.md`](REGISTRO-SDD.md).
 
 ```
@@ -35,6 +35,9 @@
    └── FIX-0008: seguridad del punto de entrada (secreto WS, headers/CSP, hosting seguro) [24/24 ✅]
    └── FEAT-0017: banner visual de cabecera y assets de arquitectura en README.md [6/6 ✅]
    └── FIX-0009: corrección de portabilidad del Quickstart en README.md y flujo completo DX del Frontend SPA [8/8 ✅]
+   └── FEAT-0018: CI real por servicio, wrapper y Quickstart reproducible [7/7 ✅]
+   └── FEAT-0019: credenciales dev, README bilingüe y registro de decisiones [8/8 ✅]
+   └── FIX-0010: flujo de punta a punta en el stack real y seed de sensores de desarrollo [21/21 ✅]
    └── FEAT-0010: data-simulator — generador de lecturas sintéticas [23/23 ✅]
    └── FEAT-0011: ingestion-service — consumo y severidad de lecturas [22/22 ✅]
    └── FEAT-0012: alerting-service — histéresis y notificación de alertas [22/22 ✅]
@@ -47,8 +50,8 @@
    └── FIX-0006: versionado del schema de sensor.lecturas (payload v1) [31/31 ✅]
    └── FIX-0007: resiliencia del lookup de config (timeouts, breaker, cache TTL) [30/30 ✅]
 
-Total: 26 contracts | 0 in Gate | 0 in Loop | 26 resolved
-Criterios de completitud: 567/567 ✅ en los 26 resueltos
+Total: 29 contracts | 0 in Gate | 0 in Loop | 29 resolved
+Criterios de completitud: 603/603 ✅ en los 29 resueltos
                          pendientes en Gate: ninguno
 ```
 
@@ -97,23 +100,24 @@ Criterios de completitud: 567/567 ✅ en los 26 resueltos
 | FIX-0009 | `api-gateway` / `README.md` — portabilidad Quickstart y DX de la SPA | 8/8 ✅ | `.sdd/runs/FIX-0009-20261001-071700.md` · `FIX0009DocsTest` 8 |
 | FEAT-0018 | **CI** — workflow por servicio + wrapper + Quickstart reproducible | 7/7 ✅ | `.github/workflows/maven-build.yml` · `.sdd/runs/FEAT-0018-20261023-190000.md` · `FEAT0018CiDocsTest` 7 |
 | FEAT-0019 | **Credenciales dev + README bilingüe + decisiones** | 8/8 ✅ | `README.md`/`README.es.md` · `.sdd/runs/FEAT-0019-20261026-124000.md` · `FEAT0019DocsTest` 7 |
+| FIX-0010 | **Flujo de punta a punta** — `api-gateway`, `data-simulator`, `query-api`, `alerting-service`, `sensor-registry` y Compose | 21/21 ✅ | ADR-0022 · `.sdd/runs/FIX-0010-20261225-212000.md` · `FIX0010DespliegueTest` 8 + `FIX0010ContratoIdsTest` 1 + `FIX0010SeedSensoresIT` 6 |
 
 > Los conteos exactos de tests son **por módulo** (tabla siguiente): un mismo archivo de test puede
 > cubrir criterios de más de un contract, así que atribuir tests a un contract individual sería
 > impreciso. La trazabilidad criterio → test sí es exacta: el `Completion Map` de cada contract
 > indica el `test-id` de cada criterio.
 
-## Suites por módulo (verificado 2026-10-23)
+## Suites por módulo (verificado 2026-12-25)
 
 | Módulo | Unit | IT | Total |
 |---|---|---|---|
-| `sensor-registry` | 89 | 34 | 123 |
-| `data-simulator` | 19 | 1 | 20 |
+| `sensor-registry` | 89 | 40 | 129 |
+| `data-simulator` | 20 | 1 | 21 |
 | `ingestion-service` | 88 | 33 | 121 |
 | `alerting-service` | 10 | 2 | 12 |
 | `query-api` | 33 | 8 | 41 |
-| `api-gateway` | 132 | 42 | 174 |
-| **Total** | **371** | **120** | **491** |
+| `api-gateway` | 140 | 42 | 182 |
+| **Total** | **380** | **126** | **506** |
 | `web/` (SPA) | 63 | — | 63 |
 
 Cómo reproducirlo:
@@ -160,7 +164,7 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d   # debug c
   | 4 | `FEAT-0016` | administración (CRUD ADMIN, errores por `code`) y panel de demo del simulador (Fase B) | 31 | ✅ RESOLVED (2026-09-15) |
 
   Queda pendiente la Fase C (agregados, export, historial de alertas) y los escenarios e2e de Playwright, sin contract.
-- **Contracts de fix pendientes: ninguno** (`FIX-0001..FIX-0008` RESOLVED, 8/8).
+- **Contracts de fix pendientes: ninguno** (`FIX-0001..FIX-0010` RESOLVED, 10/10).
 - **Documentos de backlog promovidos**: `docs/FIX-0002-schema-versionado-lecturas.md` → `FIX-0006`,
   `docs/FIX-0003..0004` → `FIX-0003`/`FIX-0004`, `docs/FIX-0006-particionamiento-consumers.md` →
   `FIX-0005`, `docs/FIX-0005-gateway-rate-limiting.md` → `FEAT-0007`, `docs/FIX-0007-circuit-breaker.md`

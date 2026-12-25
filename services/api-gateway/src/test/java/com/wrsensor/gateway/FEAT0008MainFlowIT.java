@@ -415,6 +415,8 @@ class FEAT0008MainFlowIT {
     @DisplayName("AC-008/BR-004: el token no se propaga al downstream ni queda en el log de acceso")
     void ac008_tokenNoSePropagaNiSeLoguea() {
         ListAppender<ILoggingEvent> logs = new ListAppender<>();
+        // Los hilos de Netty agregan líneas mientras el test las recorre.
+        logs.list = new java.util.concurrent.CopyOnWriteArrayList<>();
         logs.start();
         var logger = (ch.qos.logback.classic.Logger) LoggerFactory.getLogger(FiltroCorrelacion.class);
         logger.addAppender(logs);

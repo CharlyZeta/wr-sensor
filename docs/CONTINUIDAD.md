@@ -67,6 +67,7 @@ WR-Sensor/
 ├── docker-compose.yml           # stack completo (sólo api-gateway publica puerto)
 ├── docker-compose.dev.yml       # override de dev: republica puertos (8080..8083 + 8090 ingestion)
 ├── infra/rabbitmq/enabled_plugins   # FIX-0005: habilita x-consistent-hash
+├── infra/contratos/sensores-dev.csv # FIX-0010: ids compartidos simulador ↔ registry
 ├── contracts/                   # 19 Contracts (fuente de verdad por work item)
 ├── protocol/{contract,gate,loop}.md # proceso
 ├── .sdd/runs/                   # auditorías Glass Box de cada Loop

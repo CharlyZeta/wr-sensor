@@ -121,6 +121,8 @@ services:
     build: ./services/query-api
     environment:
       QUERY_R2DBC_URL: r2dbc:postgresql://timescaledb:5432/wrsensor_ingestion
+      # FIX-0010 BR-003: sin esto query-api se llama a si mismo (default localhost).
+      REGISTRY_URL: http://sensor-registry:8080
       R2DBC_USER: wrsensor
       R2DBC_PASS: wrsensor
       SPRING_RABBITMQ_HOST: rabbitmq

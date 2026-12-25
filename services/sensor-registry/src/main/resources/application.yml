@@ -13,6 +13,9 @@ spring:
     init:
       mode: always
       schema-locations: classpath:schema.sql
+      # FIX-0010 BR-004: seed de sensores apagado por default (vacio = sin seed).
+      data-locations: ${REGISTRY_SEED_SENSORES:}
+      encoding: UTF-8
   rabbitmq:
     host: ${RABBIT_HOST:localhost}
     port: ${RABBIT_PORT:5672}

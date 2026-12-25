@@ -15,6 +15,26 @@ Solo herramientas de proceso: no cambia código ni tests de los servicios.
 - Los contracts en `DRAFT` ahora piden `## User Story` y los supuestos resueltos, con un máximo de
   7 BR, 8 AC, 5 AF y 9 pasos.
 
+## [FIX-0010] — 2026-12-25 — Las lecturas del simulador llegan al panel en el stack real
+
+`contracts/FIX-0010.md` (21/21 ✅) · auditoría `.sdd/runs/FIX-0010-20261225-212000.md`.
+Suite: **506 tests backend** (380 unit/assert + 126 IT) · `api-gateway` 182 (+8), `data-simulator` 21
+(+1), `sensor-registry` 129 (+6).
+
+**Impacto:** con Docker Compose no se guardaba ninguna lectura: 18 publicadas, 18 en la DLQ con
+`SENSOR_UNKNOWN`. Ahora, con el override de desarrollo y volúmenes vacíos: 18 publicadas, 18 guardadas,
+0 en la DLQ.
+
+**Corregido:**
+- La imagen de `api-gateway` se construye: el Dockerfile copia el jar desde la raíz del repo.
+- `data-simulator`, `query-api` y `alerting-service` escuchan en 8081, 8082 y 8083 (`SERVER_PORT`).
+- `query-api` recibe `REGISTRY_URL` en `docker-compose.yml`.
+- `sensor-registry` puede crear los 6 sensores del simulador (`REGISTRY_SEED_SENSORES`). Está apagado
+  por default y lo activa solo `docker-compose.dev.yml`. Los rangos son valores de demo.
+
+**Por qué no se había visto:** cada IT prueba un servicio aislado, con sensores propios, y el CI no
+levanta el Compose.
+
 ## [FEAT-0019] — 2026-10-26 — Credenciales dev, README bilingüe y registro de decisiones
 
 `contracts/FEAT-0019.md` (8/8 ✅) · auditoría `.sdd/runs/FEAT-0019-20261026-124000.md`.
