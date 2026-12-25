@@ -25,6 +25,16 @@ autonomous implementation + test Loop until `RESOLVED`.
 
 ---
 
+## See it in motion
+
+![WR-Sensor data flow and observability](docs/assets/circuito-datos.gif)
+
+One reading, five stages: sensor → broker → ingestion → TimescaleDB + outbox → alerting → operator
+panel. **[90-second tour](docs/DEMO.md)** — plain-language story, the technical map and how to run
+it · [versión en español](docs/DEMO.es.md).
+
+---
+
 ## Decisions & trade-offs
 
 ### 1. Keyset pagination instead of OFFSET
@@ -123,6 +133,7 @@ Full detail: `docs/ARQUITECTURA.md`; decisions in `docs/DECISIONES.md`.
 | Document | Content |
 |---|---|
 | `docs/ARQUITECTURA.md` | System view, messaging and data contracts, per-service decisions |
+| `docs/DEMO.md` | **90-second tour**: animated data-flow circuit, plain-language story and technical map |
 | `docs/API.md` | Endpoints per service: auth, error codes, examples |
 | `docs/RUNBOOK.md` | Requirements, build/test, dev credentials, how to run and integrate |
 | `docs/DECISIONES.md` | ADR log of the SDD-GL cycle |
