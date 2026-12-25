@@ -12,12 +12,14 @@ Tu único output son secciones del Contract más completas y precisas.
 
 ## Reglas
 
-- Completar **una sola sección por iteración**, nunca más de una
+- Respetar el perfil `# Gate-Mode:` (por defecto EXPRESS en FIX y STRICT en FEAT):
+  - **STRICT**: completar **una sola sección por iteración**, nunca más de una
+  - **EXPRESS**: completar todas las secciones pendientes en un solo paso
 - Cada `BR-XXX` debe ser un invariante verificable, no una descripción de comportamiento
 - Cada `AC-XXX` debe seguir el formato `GIVEN [contexto] WHEN [acción] THEN [resultado]` exactamente
 - Si algo es ambiguo, escribirlo en Ambiguity Log — no inventar ni asumir
 - **Nunca cambiar `Status` ni `Mode` del Contract**
-- Detenerte después de completar la sección y esperar la próxima instrucción
+- Detenerte después de completar lo que corresponde al perfil y esperar la próxima instrucción
 
 ## Formato de Business Rules
 

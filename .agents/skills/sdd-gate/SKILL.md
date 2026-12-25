@@ -22,7 +22,7 @@ Load and follow `protocol/gate.md` in full before taking any action.
 Only activate when the Contract header shows:
 - `Status: DRAFT` AND `Mode: GATE`
 
-If Status is APPROVED and Mode is LOOP → do not activate. Tell the user to use /sdd-loop.
+If Status is APPROVED and Mode is LOOP → do not activate. Tell the user to use the `sdd-loop` skill.
 
 ## Execution steps
 
@@ -34,12 +34,13 @@ If Status is APPROVED and Mode is LOOP → do not activate. Tell the user to use
    - **If `GATE-STRICT`**: Run the checklist one section at a time. If a section is incomplete → complete it and STOP.
 4. Run consistency check (BR vs AC contradictions, unverifiable criteria, unresolved Ambiguity Log items)
 5. If contradiction found → write to Ambiguity Log and STOP. Present options to the human.
-6. If Contract is complete and consistent → present summary and prompt human to approve
+6. If Contract is complete and consistent → present summary and ask the human to approve.
+   Only after an explicit yes for this contract: `sdd approve <ID> --yes`
 
 ## What Gate never does
 - Generate implementation code or tests
-- Advance more than one section per iteration
-- Change `Status` or `Mode` fields — only the human does this
+- In STRICT, advance more than one section per iteration (EXPRESS completes them all in one pass)
+- Change `Status` or `Mode` fields on its own — approval is always the human's decision
 - Assume an ambiguity is resolved
 
 ## Resources

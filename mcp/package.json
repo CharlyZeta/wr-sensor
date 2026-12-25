@@ -1,6 +1,6 @@
 {
-  "name": "@sdd-gl/mcp-server",
-  "version": "0.3.0",
+  "name": "sdd-gl",
+  "version": "0.7.0",
   "description": "Model Context Protocol (MCP) Server for Spec-Driven Development (SDD-GL)",
   "main": "server.js",
   "bin": {

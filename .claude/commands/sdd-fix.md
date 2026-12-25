@@ -2,7 +2,7 @@
 
 ## Descripción
 Inicia un work item de tipo FIX en SDD-GL.
-Gate mínimo: solo requiere Reproduction Steps y un AC-001 que defina el comportamiento correcto.
+Gate mínimo: User Story, Reproduction Steps y un AC-001 que defina el comportamiento correcto.
 
 ## Uso
 ```
@@ -13,60 +13,25 @@ Gate mínimo: solo requiere Reproduction Steps y un AC-001 que defina el comport
 
 | Elemento            | FEAT              | FIX                              |
 |---------------------|-------------------|----------------------------------|
+| User Story          | un solo objetivo  | requerida, sin lint de objetivo único |
 | Use Case completo   | requerido         | no requerido                     |
-| Alternative Flows   | recomendado       | omitir salvo que aplique         |
+| Reproduction Steps  | no aplica         | al menos 3 pasos                 |
+| Alternative Flows   | al menos 1, o "ninguno" | omitir salvo que aplique   |
 | Business Rules      | requerido         | solo si el bug es de regla de negocio |
-| AC mínimo           | N criterios       | 1 AC-XXX obligatorio             |
-| Pasos de Gate       | múltiples         | uno solo                         |
-| Completion Map mín. | todos los ítems   | 1 regression test + AC cubiertos |
+| AC mínimo           | 1 AC-XXX          | 1 AC-XXX                         |
+| Pasos de Gate       | múltiples (STRICT) | uno solo (EXPRESS)              |
 
 ## Comportamiento
 
-1. **Generar ID**: contar archivos existentes en `contracts/` con prefijo FIX → FIX-XXXX
-2. **Crear** `contracts/FIX-XXXX.md` con:
-   - `Status: DRAFT` y `Mode: GATE`
-   - `Intent` con descripción del bug
-   - Sección exclusiva de FIX: Reproduction Steps, Current Behavior, Expected Behavior
-   - `AC-001` vacío con guía GIVEN/WHEN/THEN (debe fallar hoy, pasar después del fix)
-   - `Ambiguity Log`: vacío
-   - `Completion Map`: placeholder
-3. **Notificar** al humano con ruta y qué revisar
-4. **Detener** — no continuar sin intervención humana
-
-## Template de Contract para FIX
-
-```markdown
-# CONTRACT: [descripción del bug]
-# ID: FIX-XXXX
-# Status: DRAFT
-# Mode: GATE
-
-## Intent
-[Descripción del bug y comportamiento esperado]
-
-## Reproduction Steps
-1.
-2.
-3.
-
-## Current Behavior
-[Qué pasa hoy]
-
-## Expected Behavior
-[Qué debería pasar]
-
-## Business Rules
-<!-- Solo si el bug involucra una regla de negocio -->
-
-## Acceptance Criteria
-- AC-001: GIVEN [estado que produce el bug] WHEN [acción] THEN [resultado correcto]
-
-## Ambiguity Log
-- [ ]
-
-## Completion Map
-(se construye al pasar a LOOP)
-```
+1. **Crear el contrato** con el núcleo, que asigna el ID y la plantilla vigente:
+   `sdd new "descripción del bug" --type FIX` (o la herramienta MCP `sdd_create_contract`).
+   Si el proyecto numera por área, agregar `--area UI` → `FIX-UI-001`.
+   Si no están disponibles → informar `npm install -g sdd-gl` y detenerse. No escribir el
+   contrato a mano: la estructura que exige el Gate vive en el núcleo.
+2. **Completar** solo lo que surge de la descripción recibida. Registrar cada inferencia como
+   `- [ ] AS-XX` en `Inferred Assumptions`.
+3. **Notificar** al humano con la ruta y qué revisar.
+4. **Detener** — no continuar sin intervención humana.
 
 ## Output esperado
 
@@ -74,11 +39,17 @@ Gate mínimo: solo requiere Reproduction Steps y un AC-001 que defina el comport
 ✅ Contract creado: contracts/FIX-0001.md
 
 📋 Fix rápido — revisá solo:
-   - [ ] Reproduction Steps completos
+   - [ ] User Story
+   - [ ] Reproduction Steps completos (3 o más)
    - [ ] AC-001: GIVEN [estado bugueado] WHEN [acción] THEN [resultado correcto]
+         (debe fallar hoy y pasar después del fix)
 
-⏸️  Cuando estés listo: cambiá Status: APPROVED y Mode: LOOP
+🔎 Validá con: sdd validate FIX-0001
+⏸️  Cuando estés listo: sdd approve FIX-0001 --yes
 ```
+
+La aprobación es una decisión humana: el agente ejecuta `sdd approve` solo con un sí
+explícito del humano para ese contrato.
 
 ## Lo que este comando no hace
 - No reproduce el bug por su cuenta

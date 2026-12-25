@@ -23,7 +23,7 @@ Load and follow `protocol/loop.md` in full before taking any action.
 Only activate when the Contract header shows:
 - `Status: APPROVED` AND `Mode: LOOP`
 
-If Status is DRAFT or Mode is GATE → do not activate. Tell the user to use /sdd-gate.
+If Status is DRAFT or Mode is GATE → do not activate. Tell the user to use the `sdd-gate` skill.
 
 ## Execution steps
 
@@ -37,8 +37,9 @@ If Status is DRAFT or Mode is GATE → do not activate. Tell the user to use /sd
    b. Delegate to the appropriate subagent (see delegation table below)
    c. Append entry to the Glass Box audit file with: `files_read`, `diff_generated`, `test_command`, `runner_output`, and `decision_rationale`
    d. If the subagent returns `BLOCKED` (Coder) or `NOT_WRITABLE` (Tester) → write to Ambiguity Log → write ❌ → change Mode: GATE, Status: DRAFT → persist → STOP
-   e. If PASS → write ✅ → persist
-   f. If FAIL → retry up to 3 times with coder-agent fix attempts
+   e. If PASS → write ✅ → persist. Prefer `sdd verify [ID]`: it runs each layer command once and closes
+      every item that run proves. Use `sdd loop --pass --evidence` only for what no command covers
+   f. If FAIL → retry up to 3 times: sdd-solve-agent for a localized finding, sdd-coder-agent otherwise
    g. If 3 failures:
       - If a reviewer-guided retry cycle was already attempted for this item → write persistent failure to Ambiguity Log → write ❌ → change Mode: GATE, Status: DRAFT → persist → STOP
       - Else → invoke sdd-reviewer-agent to determine: RETRY or AMBIGUITY
@@ -50,10 +51,13 @@ If Status is DRAFT or Mode is GATE → do not activate. Tell the user to use /sd
 
 | Criterion type | Subagent           |
 |----------------|--------------------|
-| Main Flow      | sdd-coder-agent + sdd-tester-agent |
+| Main Flow (`functional`) | sdd-coder-agent + sdd-tester-agent |
+| Main Flow (`static`, `security`, `arch`) | sdd-verifier-agent |
 | AF-XX          | sdd-tester-agent   |
 | BR-XXX         | sdd-tester-agent   |
 | AC-XXX         | sdd-tester-agent   |
+| Localized finding (lint, simple typing, outdated assertion) | sdd-solve-agent |
+| Structural or functional failure | sdd-coder-agent |
 
 ## Glass Box & Persistence rule — CRITICAL
 Write to disk before AND after each item:

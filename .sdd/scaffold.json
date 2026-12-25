@@ -1,0 +1,132 @@
+{
+  "files": {
+    "AGENTS.md": {
+      "version": "0.7.0",
+      "hash": "462030ced8f2becfd3f67c3caf2a71f7413d14fd42cab9a1cd7633247a0a7194"
+    },
+    "CLAUDE.md": {
+      "version": "0.7.0",
+      "hash": "ae9573a5b6b79db60efb2077382ab55ce38a5080ac7b321445a29d83ce3e1c25"
+    },
+    "protocol/contract.md": {
+      "version": "0.7.0",
+      "hash": "c6e1688d1e9fcb229a11a462020ef0feeb3534b6659bcd728cf9646ddf8ad1c2"
+    },
+    "protocol/gate.md": {
+      "version": "0.7.0",
+      "hash": "9902656acc4a7fbac91a8af3dd6f8d4f7acac2c015af3b722592265d6d4db9cc"
+    },
+    "protocol/interop.md": {
+      "version": "0.7.0",
+      "hash": "db1609c9bcebc51132c2efbaf2aadc5ff2d72eb05e067e35e89fbfc3f3023467"
+    },
+    "protocol/loop.md": {
+      "version": "0.7.0",
+      "hash": "cec5b4db73788394db01a88eaffb21d33dd5e9d093cf34096aeefd3c03a9e4eb"
+    },
+    ".agents/skills/sdd-audit/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "47a57072ae346f900a4e4d8e7579f40854c4ac0e65f37125439540eeda250b7a"
+    },
+    ".agents/skills/sdd-coder-agent/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "79bb1f34f365aa504af2a9c942d7bc780e02b3c0d89d2d530cb3712e873d84ac"
+    },
+    ".agents/skills/sdd-dashboard/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "0a19b2f1d01651c8467f4151b375f996afd7f23be41c80c039293c1bdec14c06"
+    },
+    ".agents/skills/sdd-feature/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "62d88c9c665c6210158e300c1bc6a27ec34c60af98b863a3ba3b5801b0897684"
+    },
+    ".agents/skills/sdd-fix/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "2c00fed78e7678b6a3a946ad519c29d5007eeec939840d74119781123b1ec833"
+    },
+    ".agents/skills/sdd-gate/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "862f43977c4c2e3be78ad6b76731bdf940faf2cc21128b08aca3fb0685146dcb"
+    },
+    ".agents/skills/sdd-loop/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "09023a345e445646b661fef5ddeb27699b32788ed91dbdec9ea8e72867fce9b3"
+    },
+    ".agents/skills/sdd-metrics/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "14e875737828f49390396f9cc6ca19638635ca62b5aeb95dffa9264fedce57d4"
+    },
+    ".agents/skills/sdd-requirements-agent/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "4aa1a8c62aacd8f668b421d3b326d303ce1d8dba1fe712c47b889cd96af35d25"
+    },
+    ".agents/skills/sdd-reviewer-agent/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "2259ad0e543281247effb333938473774289934d4649b10ada3e3a229b237b52"
+    },
+    ".agents/skills/sdd-solve-agent/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "56503c9540c0d5720173a2e296c180ce28c0bc2430bed0c074e333ada91dda40"
+    },
+    ".agents/skills/sdd-status/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "9faffdb928687f813e665ecd4ec2868e6d3441c3afc4a1ec51b6ab6b24b5d5c6"
+    },
+    ".agents/skills/sdd-tester-agent/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "7cb753e3b2b89a5ad926726d25d82a84eaa03a6d45a9a17fb9a79eff5c050785"
+    },
+    ".agents/skills/sdd-verifier-agent/SKILL.md": {
+      "version": "0.7.0",
+      "hash": "a7ef8be9af5a3bf2ba2c12f0c3f7da4661a6e2727e5d5aecee63e0af40ad01b1"
+    },
+    ".claude/agents/coder-agent.md": {
+      "version": "0.7.0",
+      "hash": "9a5ba997aca48b8c683690e515223269f393a01bb8757590cc2749001a9b9cb8"
+    },
+    ".claude/agents/requirements-agent.md": {
+      "version": "0.7.0",
+      "hash": "48c3627e76e43799612d265fd5f534b9f2ed1de0a396be97c4ebaa2e6c86cb48"
+    },
+    ".claude/agents/reviewer-agent.md": {
+      "version": "0.7.0",
+      "hash": "b31a852349afc8f2b8c39a6e48f944df33e8f478d42761b0fa9f5946b84f586e"
+    },
+    ".claude/agents/solve-agent.md": {
+      "version": "0.7.0",
+      "hash": "0c51e2425211b0470363d026403b8808c8c6bd0a2f808b0375f7a6293bcb3499"
+    },
+    ".claude/agents/tester-agent.md": {
+      "version": "0.7.0",
+      "hash": "5a2591c4ea1bac830a4561023d7594a7fb561293b0600a8b88db1283d57e272e"
+    },
+    ".claude/agents/verifier-agent.md": {
+      "version": "0.7.0",
+      "hash": "50287ea76478a385380be3da237d565efac37d1a8c901481f4dbf5cad5689ab7"
+    },
+    ".claude/commands/sdd-audit.md": {
+      "version": "0.7.0",
+      "hash": "1f770aed3ec6bc97acc62b61abeb2fde138b9e2a91d5e10a7f2fdbf25935fdb0"
+    },
+    ".claude/commands/sdd-dashboard.md": {
+      "version": "0.7.0",
+      "hash": "02e76ce07b4103eea849f4fd34e88beea165ba74ed530cd157d9f4c478cd37b4"
+    },
+    ".claude/commands/sdd-feature.md": {
+      "version": "0.7.0",
+      "hash": "341898b3a4459f43b7eb5430543ab951a6b3ba32ece6231f7f20c1883a60b657"
+    },
+    ".claude/commands/sdd-fix.md": {
+      "version": "0.7.0",
+      "hash": "316a81178f9fbc5ccb82f2d8473fdedb25eb9fe96d9d64dec6b992b2e9587fa1"
+    },
+    ".claude/commands/sdd-metrics.md": {
+      "version": "0.7.0",
+      "hash": "d3322de60296da83864a58e207e3997097ad4202ce3ec698834f160b27d140c2"
+    },
+    ".claude/commands/sdd-status.md": {
+      "version": "0.7.0",
+      "hash": "7e4f1775a6763b6c07960e40b085cc3c7794943a372c2055fa8dacb01740bc3a"
+    }
+  }
+}

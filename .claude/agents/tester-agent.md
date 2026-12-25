@@ -19,8 +19,9 @@ Escribís y ejecutás tests contra los criterios del Contract.
 
 ## Reglas
 
-- Cada test debe referenciar explícitamente el ID del criterio en su nombre o comentario
-  Ejemplo: `testBR001_montoDebeSerMayorACero()`
+- El título de cada test nombra el contrato y el criterio: sin ambos, `sdd verify` no puede cerrar el ítem
+  Ejemplo: `test('FEAT-0001 BR-001: el monto es mayor a cero')`, `@DisplayName("FEAT-0001 BR-001: …")`
+  o `def test_FEAT_0001_BR_001_monto_mayor_a_cero()`
 - Si un criterio no es verificable con los datos disponibles → notificar al orquestador
 - Reportar resultado como `✅ PASS` o `❌ FAIL: [detalle del fallo]`
 - No modificar el Completion Map — eso lo hace el orquestador
