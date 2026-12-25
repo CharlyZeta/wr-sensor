@@ -10,7 +10,7 @@
 
 A sensor measures how much the river has risen. That reading travels through the system, gets
 stored and — when the water crosses a level that matters — reaches the panel of the person watching
-the basin. **The whole trip takes under a second.**
+the basin.
 
 What makes it real rather than a toy is five decisions you cannot see in the animation:
 
@@ -97,16 +97,19 @@ name) and its log under `.sdd/runs/`.
 ### Run it on your machine
 
 ```bash
-docker compose up -d --build          # 6 services, Postgres/TimescaleDB and RabbitMQ
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build          # 6 services, Postgres/TimescaleDB and RabbitMQ
 open http://localhost:8084            # operator panel (served by the gateway)
 ```
 
 Inject an anomaly and watch the whole circuit:
 
 ```bash
-curl -X POST http://localhost:8084/api/simulador/PARANA-RECONQUISTA/anomalia
+# the simulator and the ingestion status are only exposed by docker-compose.dev.yml
+curl -X POST http://localhost:8081/api/simulador/iniciar
+# each call alters readings for 10 s and one is published every 30 s, hence the loop
+for i in 1 2 3 4; do curl -X POST http://localhost:8081/api/simulador/PARANA-RECONQUISTA/anomalia; sleep 9; done
 # the reading exceeds the normal range → event on sensor.alertas → WS → alert feed in the panel
-curl -s http://localhost:8084/api/ingestion/resiliencia | jq
+curl -s http://localhost:8090/api/ingestion/resiliencia | jq
 ```
 
 Dev credentials, commands and troubleshooting: [`RUNBOOK.md`](RUNBOOK.md) §1–§3.

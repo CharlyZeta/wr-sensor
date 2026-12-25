@@ -9,8 +9,7 @@
 ## Para quien no programa
 
 Un sensor mide cuánto sube el río. Ese dato viaja por el sistema, se guarda y —si el agua cruzó un
-umbral que importa— llega al panel de la persona que está mirando la cuenca. **Todo el recorrido
-tarda menos de un segundo.**
+umbral que importa— llega al panel de la persona que está mirando la cuenca.
 
 Lo que hace que esto no sea un juguete son cinco decisiones que no se ven en la animación:
 
@@ -96,16 +95,19 @@ del test) y su registro en `.sdd/runs/`.
 ### Verlo correr en tu máquina
 
 ```bash
-docker compose up -d --build          # 6 servicios, Postgres/TimescaleDB y RabbitMQ
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build          # 6 servicios, Postgres/TimescaleDB y RabbitMQ
 open http://localhost:8084            # panel del operador (servido por el gateway)
 ```
 
 Inyectar una anomalía y mirar el circuito completo:
 
 ```bash
-curl -X POST http://localhost:8084/api/simulador/PARANA-RECONQUISTA/anomalia
+# el simulador y el estado de ingestion solo se exponen con docker-compose.dev.yml
+curl -X POST http://localhost:8081/api/simulador/iniciar
+# cada llamada altera las lecturas por 10 s y se publica una cada 30 s: por eso se repite
+for i in 1 2 3 4; do curl -X POST http://localhost:8081/api/simulador/PARANA-RECONQUISTA/anomalia; sleep 9; done
 # la lectura supera el rango normal → evento en sensor.alertas → WS → feed de alertas del panel
-curl -s http://localhost:8084/api/ingestion/resiliencia | jq
+curl -s http://localhost:8090/api/ingestion/resiliencia | jq
 ```
 
 Detalle de credenciales dev, comandos y troubleshooting: [`RUNBOOK.md`](RUNBOOK.md) §1–§3.
