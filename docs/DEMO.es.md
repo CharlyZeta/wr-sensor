@@ -9,8 +9,7 @@
 ## Para quien no programa
 
 Un sensor mide cuánto sube el río. Ese dato viaja por el sistema, se guarda y —si el agua cruzó un
-umbral que importa— llega al panel de la persona que está mirando la cuenca. **Todo el recorrido
-tarda menos de un segundo.**
+umbral que importa— llega al panel de la persona que está mirando la cuenca.
 
 Lo que hace que esto no sea un juguete son cinco decisiones que no se ven en la animación:
 
@@ -21,8 +20,8 @@ Lo que hace que esto no sea un juguete son cinco decisiones que no se ven en la 
    sistema se cae en el medio, al volver retoma exactamente donde quedó, sin inventar ni olvidar.
 3. **Sobrevive a un corte del mensajero.** Si el servicio que reparte los mensajes falla, la ingesta
    reintenta con espera creciente y guarda lo que no pudo entregar para reintentarlo después.
-4. **No miente con el estado.** Cada servicio expone si está sano; el semáforo del repo (CI) corre
-   los 554 tests en cada cambio, y los que necesitan base de datos y cola reales también.
+4. **No miente con el estado.** La ingesta expone el estado de su conexión con el registro de sensores; el semáforo del repo (CI) corre
+   los 491 tests del backend en cada cambio, incluidos los que necesitan base de datos y cola reales.
 5. **Se puede auditar.** Cada funcionalidad tiene su contrato escrito antes del código y su registro
    de ejecución con los comandos y resultados reales.
 
@@ -36,8 +35,8 @@ Lo que hace que esto no sea un juguete son cinco decisiones que no se ven en la 
 | 4 | `sensor.alertas` → `alerting-service` | Solo si hubo un cambio real de estado se arma una alerta (histéresis, no umbral). |
 | 5 | `alerting-service` → `api-gateway`/SPA | La alerta y el histórico llegan al panel del operador: mapa, serie de 24 h y feed en vivo. |
 
-La franja **OBSERVABILITY** de abajo es la parte que un revisor técnico busca primero: salud por
-servicio, identificador de correlación de punta a punta y contadores de la cola de salida y de la
+La franja **OBSERVABILITY** de abajo es la parte que un revisor técnico busca primero: estado del
+circuit breaker, identificador de correlación de punta a punta y contadores de la cola de salida y de la
 cola de descartes.
 
 ---
@@ -85,7 +84,6 @@ del test) y su registro en `.sdd/runs/`.
 
 | Señal | Dónde | Qué te dice |
 |---|---|---|
-| Salud | `GET /actuator/health` en cada servicio | liveness/readiness, sin adivinar |
 | Correlación | header `X-Correlation-Id` (gateway → servicios) | una request, una traza de punta a punta |
 | Cola de salida | tabla `outbox_alerta` (`estado`, `intentos`, `ultimo_error`) | alertas pendientes, reintentos y fallos con causa |
 | Descartes | `queue.sensor.lecturas.dlq` + logs `[ingestion] lectura rechazada motivo=…` | qué se rechazó y por qué (nunca se descarta en silencio) |
@@ -96,16 +94,19 @@ del test) y su registro en `.sdd/runs/`.
 ### Verlo correr en tu máquina
 
 ```bash
-docker compose up -d --build          # 6 servicios, Postgres/TimescaleDB y RabbitMQ
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build          # 6 servicios, Postgres/TimescaleDB y RabbitMQ
 open http://localhost:8084            # panel del operador (servido por el gateway)
 ```
 
 Inyectar una anomalía y mirar el circuito completo:
 
 ```bash
-curl -X POST http://localhost:8084/api/simulador/PARANA-RECONQUISTA/anomalia
+# el simulador y el estado de ingestion solo se exponen con docker-compose.dev.yml
+curl -X POST http://localhost:8081/api/simulador/iniciar
+# cada llamada altera las lecturas por 10 s y se publica una cada 30 s: por eso se repite
+for i in 1 2 3 4; do curl -X POST http://localhost:8081/api/simulador/PARANA-RECONQUISTA/anomalia; sleep 9; done
 # la lectura supera el rango normal → evento en sensor.alertas → WS → feed de alertas del panel
-curl -s http://localhost:8084/api/ingestion/resiliencia | jq
+curl -s http://localhost:8090/api/ingestion/resiliencia | jq
 ```
 
 Detalle de credenciales dev, comandos y troubleshooting: [`RUNBOOK.md`](RUNBOOK.md) §1–§3.

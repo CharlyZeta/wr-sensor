@@ -10,7 +10,7 @@
 
 A sensor measures how much the river has risen. That reading travels through the system, gets
 stored and — when the water crosses a level that matters — reaches the panel of the person watching
-the basin. **The whole trip takes under a second.**
+the basin.
 
 What makes it real rather than a toy is five decisions you cannot see in the animation:
 
@@ -22,8 +22,8 @@ What makes it real rather than a toy is five decisions you cannot see in the ani
    forgetting.
 3. **It survives a broker outage.** If the message broker fails, ingestion retries with growing
    backoff and keeps anything it could not deliver for a later attempt.
-4. **It does not lie about its state.** Every service exposes whether it is healthy; the repo's
-   traffic light (CI) runs all 554 tests on every change, including those that need a real database
+4. **It does not lie about its state.** Ingestion exposes the state of its link to the sensor registry; the repo's
+   traffic light (CI) runs all 491 backend tests on every change, including those that need a real database
    and a real queue.
 5. **It can be audited.** Every feature has a contract written before the code, plus an execution
    log with the real commands and results.
@@ -38,8 +38,8 @@ What makes it real rather than a toy is five decisions you cannot see in the ani
 | 4 | `sensor.alertas` → `alerting-service` | Only a real state change becomes an alert (hysteresis, not a bare threshold). |
 | 5 | `alerting-service` → `api-gateway`/SPA | The alert and the history reach the operator panel: map, 24 h series and live feed. |
 
-The **OBSERVABILITY** strip at the bottom is what a technical reviewer looks at first: per-service
-health, end-to-end correlation id, and the counters of the outbound queue and the dead-letter queue.
+The **OBSERVABILITY** strip at the bottom is what a technical reviewer looks at first: circuit breaker
+state, end-to-end correlation id, and the counters of the outbound queue and the dead-letter queue.
 
 ---
 
@@ -86,7 +86,6 @@ name) and its log under `.sdd/runs/`.
 
 | Signal | Where | What it tells you |
 |---|---|---|
-| Health | `GET /actuator/health` on each service | liveness/readiness, no guessing |
 | Correlation | `X-Correlation-Id` header (gateway → services) | one request, one end-to-end trace |
 | Outbound queue | `outbox_alerta` table (`estado`, `intentos`, `ultimo_error`) | pending alerts, retries and failures with cause |
 | Rejections | `queue.sensor.lecturas.dlq` + logs `[ingestion] lectura rechazada motivo=…` | what was rejected and why (nothing is dropped silently) |
@@ -97,16 +96,19 @@ name) and its log under `.sdd/runs/`.
 ### Run it on your machine
 
 ```bash
-docker compose up -d --build          # 6 services, Postgres/TimescaleDB and RabbitMQ
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build          # 6 services, Postgres/TimescaleDB and RabbitMQ
 open http://localhost:8084            # operator panel (served by the gateway)
 ```
 
 Inject an anomaly and watch the whole circuit:
 
 ```bash
-curl -X POST http://localhost:8084/api/simulador/PARANA-RECONQUISTA/anomalia
+# the simulator and the ingestion status are only exposed by docker-compose.dev.yml
+curl -X POST http://localhost:8081/api/simulador/iniciar
+# each call alters readings for 10 s and one is published every 30 s, hence the loop
+for i in 1 2 3 4; do curl -X POST http://localhost:8081/api/simulador/PARANA-RECONQUISTA/anomalia; sleep 9; done
 # the reading exceeds the normal range → event on sensor.alertas → WS → alert feed in the panel
-curl -s http://localhost:8084/api/ingestion/resiliencia | jq
+curl -s http://localhost:8090/api/ingestion/resiliencia | jq
 ```
 
 Dev credentials, commands and troubleshooting: [`RUNBOOK.md`](RUNBOOK.md) §1–§3.

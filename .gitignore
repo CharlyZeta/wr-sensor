@@ -32,3 +32,6 @@ logs/
 **/playwright-report/
 **/test-results/
 *.tsbuildinfo
+
+# Python (tools/demo)
+__pycache__/

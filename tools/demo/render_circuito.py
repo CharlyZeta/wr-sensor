@@ -93,7 +93,7 @@ NODOS = [
 ]
 
 OBS = [
-    ("actuator/health", "liveness de los 6 servicios"),
+    ("ingestion/resiliencia", "estado del circuit breaker"),
     ("X-Correlation-Id", "traza de punta a punta"),
     ("outbox / DLQ", "contadores y reintentos"),
 ]
