@@ -35,17 +35,17 @@ $env:IT_TIMESCALE_IMAGE = "timescale/timescaledb:latest-pg16"   # docker pull pr
 & …\mvn.cmd -o test -Dtest='FEAT0011MainFlowIT'
 ```
 
-### Resumen de suites (verde al 2026-10-23)
+### Resumen de suites (verde al 2026-12-25)
 
 | Módulo | Unit/assert | ITs | Total |
 |---|---|---|---|
-| `sensor-registry` | 89 | 34 | 123 |
-| `data-simulator` | 19 | 1 | 20 |
+| `sensor-registry` | 89 | 40 | 129 |
+| `data-simulator` | 20 | 1 | 21 |
 | `ingestion-service` | 88 | 33 | 121 |
 | `alerting-service` | 10 | 2 | 12 |
 | `query-api` | 33 | 8 | 41 |
-| `api-gateway` | 132 | 42 | 174 |
-| **Total** | **371** | **120** | **491** |
+| `api-gateway` | 140 | 42 | 182 |
+| **Total** | **380** | **126** | **506** |
 | `web/` (SPA) | 63 | — | 63 |
 
 > Los `*IT` no corren en `./mvnw test` (surefire los excluye): se ejecutan con
@@ -89,6 +89,38 @@ docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
 Ese override (`docker-compose.dev.yml`) republica :8080/:8081/:8082/:8083 y **anula** la
 protección del punto de entrada único: no usarlo fuera de la máquina de desarrollo.
 
+### Sensores de desarrollo (FIX-0010)
+
+El override también activa el seed de sensores: al arrancar, `sensor-registry` crea los 6 sensores
+del simulador con el mismo `id` que publica (`UUID.nameUUIDFromBytes(codigo)`). Sin esas filas, todas
+las lecturas van a la DLQ con `SENSOR_UNKNOWN`.
+
+| Variable | Default | Con el override |
+|---|---|---|
+| `REGISTRY_SEED_SENSORES` | *(vacía: no crea sensores)* | `classpath:seed-sensores-dev.sql` |
+
+- Los rangos y la histéresis del seed son **valores de demo**, no umbrales oficiales.
+- El seed nunca modifica un sensor existente. Si ya había uno con el mismo código y otro `id` (por
+  ejemplo, creado por la API), sus lecturas siguen yendo a la DLQ. Para reiniciar los datos de
+  desarrollo, con el override (borra **todos** los volúmenes, incluido el histórico):
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.dev.yml down -v
+docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+```
+
+- La lista de códigos, ids y unidades está en `infra/contratos/sensores-dev.csv`. Un test del
+  simulador y otro del registry la verifican: si cambia un solo lado, falla uno de los dos.
+- Los puertos por default de los servicios (8081 simulador, 8082 `query-api`, 8083
+  `alerting-service`) se cambian con `SERVER_PORT`. Si se cambia uno, hay que actualizar también el
+  gateway y el override.
+
+Verificación rápida, con el simulador iniciado y 2 ciclos de 30 s:
+
+```powershell
+docker compose exec rabbitmq rabbitmqctl -q list_queues name messages   # la DLQ de lecturas en 0
+```
+
 ### Ajustar el gateway (límites, rutas, timeouts)
 
 Todo es configuración, sin recompilar:
@@ -121,9 +153,10 @@ Flujo de prueba end-to-end manual:
 
 ```powershell
 # 1) login (registry) → token   (POST http://localhost:8084/api/auth/login)
-# 2) alta de sensor (POST /api/sensores) o usar seeds
-# 3) simulator: POST /api/simulador/iniciar  → publica sensor.lecturas (vía override de dev)
-# 4) ingestion consume y persiste; alerting notifica por ws://localhost:8084/ws/alertas
+# 2) sensores: el override de dev ya crea los 6 del simulador (ver "Sensores de desarrollo")
+# 3) simulator: POST http://localhost:8081/api/simulador/iniciar → publica cada 30 s (no pasa por el gateway)
+# 4) resumen: GET http://localhost:8084/api/sensores/resumen → 6 sensores con ultimaLectura
+# 5) ingestion consume y persiste; alerting notifica por ws://localhost:8084/ws/alertas
 ```
 
 ## 5. Schema del evento `sensor.lecturas` (FIX-0006)

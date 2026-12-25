@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/CharlyZeta/wr-sensor/actions/workflows/maven-build.yml"><img src="https://img.shields.io/github/actions/workflow/status/CharlyZeta/wr-sensor/maven-build.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
-  <a href="docs/REGISTRO-SDD.md"><img src="https://img.shields.io/badge/tests-491%20passed-brightgreen?style=flat-square" alt="Tests 491 passed" /></a>
+  <a href="docs/REGISTRO-SDD.md"><img src="https://img.shields.io/badge/tests-506%20passed-brightgreen?style=flat-square" alt="Tests 506 passed" /></a>
   <img src="https://img.shields.io/badge/Java-25-orange?style=flat-square" alt="Java 25" />
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1%20WebFlux-green?style=flat-square" alt="Spring Boot 4.1" />
   <img src="https://img.shields.io/badge/TimescaleDB-Time%20Series-blue?style=flat-square" alt="TimescaleDB" />
@@ -116,7 +116,7 @@ sensor-registry: CRUD + auth JWT (fuente de config) · query-api: histórico key
 
 Características: **cero bloqueante** (sin JPA ni `.block()` en producción),
 paginación **keyset** (nunca OFFSET), reintentos/DLQ configurables en
-`application.yml`, tests trazables a los contracts (BR/AC/AF) — **554 verdes** (491 backend + 63 del SPA).
+`application.yml`, tests trazables a los contracts (BR/AC/AF) — **569 verdes** (506 backend + 63 del SPA).
 Punto de entrada único con **CORS configurable y WebSocket autenticado** (`FEAT-0008`).
 Detalle completo: `docs/ARQUITECTURA.md` y decisiones en `docs/DECISIONES.md`.
 
@@ -171,9 +171,10 @@ Detalle completo: `docs/ARQUITECTURA.md` y decisiones en `docs/DECISIONES.md`.
 | `FEAT-0017` | Banner visual de cabecera y assets de arquitectura | ✅ RESOLVED | docs 6 |
 | `FEAT-0018` | CI real por servicio + wrapper + quickstart reproducible | ✅ RESOLVED | docs 7 |
 | `FEAT-0019` | Credenciales dev, README bilingüe y registro de decisiones | ✅ RESOLVED | docs 8 |
+| `FIX-0010` | Flujo de punta a punta en el stack real: puertos, imagen del gateway y seed de sensores de desarrollo | ✅ RESOLVED | 9 · IT 6 |
 
-**Suites verdes:** `sensor-registry` 123 · `data-simulator` 20 · `ingestion-service` 121 ·
-`alerting-service` 12 · `query-api` 41 · `api-gateway` 174 → **491 tests** del backend (JUnit 5; ITs
+**Suites verdes:** `sensor-registry` 129 · `data-simulator` 21 · `ingestion-service` 121 ·
+`alerting-service` 12 · `query-api` 41 · `api-gateway` 182 → **506 tests** del backend (JUnit 5; ITs
 con Testcontainers — los del gateway usan downstreams stub) **+ 63 del SPA** (`web/`, Vitest + RTL +
 MSW). La suite completa (unitaria **y** de integración) corre en GitHub Actions con una matriz por
 servicio: [`.github/workflows/maven-build.yml`](.github/workflows/maven-build.yml). Detalle por

@@ -321,3 +321,18 @@ aislada en su propio stage/profile. Los datos del backend se tratan como **no co
 validan y se renderizan como texto, y en Leaflet los popups/íconos se construyen con nodos del DOM
 (ESLint prohíbe `dangerouslySetInnerHTML`/`innerHTML` y `console.*` en el código de producción).
 
+## ADR-0022 · Seed de sensores de desarrollo en el registry (FIX-0010)
+**Contexto:** el simulador publica con `UUID.nameUUIDFromBytes(codigo)` y el alta del registry genera
+un `UUID.randomUUID()`. Nada creaba los sensores del simulador, así que en el stack real todas las
+lecturas terminaban en la DLQ con `SENSOR_UNKNOWN`.
+**Decisión (Gate aprobado por el humano 2026-12-25):** `sensor-registry` carga
+`seed-sensores-dev.sql` con el mecanismo de Spring que ya aplica `schema.sql`, solo si
+`REGISTRY_SEED_SENSORES` lo indica. El default es vacío y lo activa únicamente
+`docker-compose.dev.yml`. `ON CONFLICT DO NOTHING` evita duplicar o pisar sensores.
+**Alternativas descartadas:** que el simulador resuelva los ids contra el registry (agrega cliente
+HTTP, credenciales y manejo de fallos, y los sensores igual hay que crearlos); que el registry derive
+el id del código (cambia una regla de FEAT-0001 en producción por una necesidad de desarrollo).
+**Consecuencias:** la lista de sensores vive en dos lugares, atada por
+`infra/contratos/sensores-dev.csv` y un test de cada lado. Los rangos y la histéresis son valores de
+demo, no umbrales oficiales. Un sensor previo con el mismo código y otro id no se corrige solo: hay
+que reiniciar los datos de desarrollo (RUNBOOK §4).
