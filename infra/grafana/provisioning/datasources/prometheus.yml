@@ -9,4 +9,6 @@ datasources:
     isDefault: true
     editable: false
     jsonData:
-      timeInterval: 5s
+      # Ventana minima de las tasas = 4 x 15s = 1 min: el simulador publica cada 30 s y con menos
+      # las lecturas por segundo caen a 0 entre tandas.
+      timeInterval: 15s

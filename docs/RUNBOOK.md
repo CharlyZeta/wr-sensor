@@ -63,6 +63,12 @@ Secretos/env relevantes: `AUTH_JWT_SECRET`, `R2DBC_*`, `RABBIT_*`, `REGISTRY_URL
 (consumida por ingestion), `INGESTION_R2DBC_URL`. RabbitMQ por defecto
 `localhost:5672 guest/guest`.
 
+En Docker Compose, las contraseñas salen de `DB_PASSWORD` (Postgres y TimescaleDB) y
+`RABBIT_PASSWORD`, con default `wrsensor`: en desarrollo no hace falta configurar nada. Para usar otras,
+copiá `.env.example` a `.env`. Postgres las guarda al crear el volumen, así que cambiarlas después
+requiere `docker compose down -v`, que borra los datos. Los servicios corren con un usuario sin
+privilegios (`app`, uid 10001).
+
 ## 4. Correr los servicios localmente
 
 Orquestación local (docker-compose.yml raíz):

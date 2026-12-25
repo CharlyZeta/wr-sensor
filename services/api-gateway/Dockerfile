@@ -23,5 +23,8 @@ COPY services/api-gateway/target/*.jar app.jar
 # para no tener que reempaquetar el artefacto: `static-location` apunta a `file:/app/static/`.
 COPY --from=spa /web/dist/ /app/static/
 
+RUN useradd --system --uid 10001 app
+USER app
+
 EXPOSE 8084
 ENTRYPOINT ["java", "-jar", "app.jar"]

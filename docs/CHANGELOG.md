@@ -15,6 +15,14 @@ Solo herramientas de proceso: no cambia código ni tests de los servicios.
 - Los contracts en `DRAFT` ahora piden `## User Story` y los supuestos resueltos, con un máximo de
   7 BR, 8 AC, 5 AF y 9 pasos.
 
+## [Sin versión] — 2026-12-25 — Contraseñas y usuario de los contenedores
+
+Hallazgos de SonarCloud (`S2068` y `S6471`). Sin cambios en el código de los servicios.
+
+- `docker-compose.yml` toma las contraseñas de `DB_PASSWORD` y `RABBIT_PASSWORD`. El default de
+  desarrollo sigue siendo `wrsensor`, así que el stack levanta igual que antes.
+- Las seis imágenes corren con un usuario sin privilegios en lugar de root.
+
 ## [FIX-0010] — 2026-12-25 — Las lecturas del simulador llegan al panel en el stack real
 
 `contracts/FIX-0010.md` (21/21 ✅) · auditoría `.sdd/runs/FIX-0010-20261225-212000.md`.
