@@ -2,7 +2,7 @@
 name: sdd-status
 description: >
   Use this skill to show the current status of all SDD-GL Contracts in the project.
-  Reads all .md files in contracts/, extracts Status, Mode, and Completion Map progress,
+  Runs `sdd status`, takes Status, Mode, and Completion Map progress from its output,
   and displays a grouped dashboard. Use when the user asks about project status, work in
   progress, what's done, or wants an overview of active Contracts.
 triggers:
@@ -21,13 +21,9 @@ Show the current status of all SDD-GL Contracts grouped by Status.
 
 ## Steps
 
-1. Read all `.md` files in `contracts/`
-2. For each file, extract:
-   - `ID` from `# ID:` line
-   - `Title` from `# CONTRACT:` line
-   - `Status` from `# Status:` line
-   - `Mode` from `# Mode:` line
-   - Completion Map progress: count lines matching `# ...|...|...|` and tally ✅ vs total
+1. Run `sdd status --json` (or the MCP tool `sdd_get_status`). The core decides which file is a
+   contract: a README or a note inside `contracts/` is not one
+2. Take ID, title, Status, Mode and Completion Map progress of each contract
 3. Group by Status: DRAFT → APPROVED → RESOLVED
 4. Display dashboard
 

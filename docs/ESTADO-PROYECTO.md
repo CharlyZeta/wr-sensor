@@ -440,9 +440,9 @@ Cada fila es candidato a un nuevo Contract (`/sdd-feature` salvo las marcadas `/
    `FIX-0008` (seguridad del punto de entrada). Los candidatos siguientes son la **Fase C**
    (agregados/continuous aggregates, export CSV, historial de alertas) y los escenarios e2e ampliados.
    Para ejecutarlos: crearlos con `/sdd-feature` y aprobar su Gate (`Status: APPROVED` + `Mode: LOOP`).
-3. Frame SDD-GL: actualizado a v0.3.0 (protocol EXPRESS/STRICT, Glass Box en
+3. Frame SDD-GL: actualizado a v0.7.0 (protocol EXPRESS/STRICT, Glass Box en
    `.sdd/runs/`, AGENTS.md + `.agents/skills`, presets, mcp, CHANGELOG). Los agentes
-   `.claude/agents/*` usan `model: sonnet` (v0.3.0 del repo).
+   `.claude/agents/*` usan `model: sonnet`.
 4. Build del `sensor-registry` (mvn no está en PATH, no hay `mvnw`):
 
 ```bash

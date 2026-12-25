@@ -14,6 +14,11 @@ triggers:
 
 This skill executes a non-blocking traceability audit comparing all contracts in `contracts/` with the active codebase.
 
+## Steps
+1. Run the MCP tool `sdd_audit_traceability`, or `sdd review` in a terminal. The core decides which
+   files are contracts and which tests cover each criterion; do not read `contracts/` by hand.
+2. Report its result in the format below. Never estimate a score the tool did not return.
+
 ## Audit Checks
 1. **Orphan Specs (Specs without Tests)**:
    - Identifies any `BR-XXX` or `AC-XXX` defined in active or resolved contracts that lacks an automated test referencing its identifier.
