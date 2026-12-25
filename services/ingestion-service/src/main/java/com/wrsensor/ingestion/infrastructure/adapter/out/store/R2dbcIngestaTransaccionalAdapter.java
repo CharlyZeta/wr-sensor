@@ -2,6 +2,7 @@ package com.wrsensor.ingestion.infrastructure.adapter.out.store;
 
 import com.wrsensor.ingestion.application.port.IngestaTransaccionalPort;
 import com.wrsensor.ingestion.domain.LecturaPersistida;
+import com.wrsensor.ingestion.infrastructure.metrics.MetricasIngesta;
 import org.springframework.r2dbc.core.DatabaseClient;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.reactive.TransactionalOperator;
@@ -38,10 +39,13 @@ public class R2dbcIngestaTransaccionalAdapter implements IngestaTransaccionalPor
 
     private final DatabaseClient db;
     private final TransactionalOperator tx;
+    private final MetricasIngesta metricas;
 
-    public R2dbcIngestaTransaccionalAdapter(DatabaseClient db, TransactionalOperator tx) {
+    public R2dbcIngestaTransaccionalAdapter(DatabaseClient db, TransactionalOperator tx,
+                                            MetricasIngesta metricas) {
         this.db = db;
         this.tx = tx;
+        this.metricas = metricas;
     }
 
     @Override
@@ -79,7 +83,7 @@ public class R2dbcIngestaTransaccionalAdapter implements IngestaTransaccionalPor
                                             .fetch().rowsUpdated().then())
                             .thenReturn(new Resultado(true));
                 });
-        return tx.transactional(operacion);
+        return metricas.medirTransaccion(tx.transactional(operacion));  // FEAT-0020 BR-003
     }
 
     private static LocalDateTime ts(LecturaPersistida lectura) {

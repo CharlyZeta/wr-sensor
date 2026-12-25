@@ -22,6 +22,16 @@
     </properties>
 
     <dependencies>
+        <!-- FEAT-0020 BR-001: health y métricas en el puerto de gestión -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-registry-prometheus</artifactId>
+            <scope>runtime</scope>
+        </dependency>
         <!-- WebFlux unicamente: WebClient (proxy), RouterFunction (rutas),
              ReactorNettyWebSocketClient + SimpleUrlHandlerMapping (puente WS).
              FEAT-0007 BR-013: cero dependencias nuevas. -->

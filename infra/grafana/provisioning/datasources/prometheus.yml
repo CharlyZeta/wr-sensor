@@ -1,0 +1,12 @@
+# FEAT-0020: datasource unico del tablero (uid fijo).
+apiVersion: 1
+datasources:
+  - name: Prometheus
+    uid: wrsensor-prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: false
+    jsonData:
+      timeInterval: 5s
