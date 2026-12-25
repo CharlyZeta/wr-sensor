@@ -22,7 +22,7 @@ con **Spec-Driven Development Gate/Loop (SDD-GL)**. Cada funcionalidad nace como
 humana (HO-Gate) y luego un Loop autónomo de implementación + tests hasta
 `RESOLVED`.
 
-> Estado al **2026-10-25**: 28 Work Items cerrados (19 FEAT + 9 FIX).
+> Estado al **2026-12-25**: 29 Work Items cerrados (19 FEAT + 10 FIX).
 
 ---
 

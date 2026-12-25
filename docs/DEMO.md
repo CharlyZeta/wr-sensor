@@ -23,7 +23,7 @@ What makes it real rather than a toy is five decisions you cannot see in the ani
 3. **It survives a broker outage.** If the message broker fails, ingestion retries with growing
    backoff and keeps anything it could not deliver for a later attempt.
 4. **It does not lie about its state.** Ingestion exposes the state of its link to the sensor registry; the repo's
-   traffic light (CI) runs all 491 backend tests on every change, including those that need a real database
+   traffic light (CI) runs all 506 backend tests on every change, including those that need a real database
    and a real queue.
 5. **It can be audited.** Every feature has a contract written before the code, plus an execution
    log with the real commands and results.
