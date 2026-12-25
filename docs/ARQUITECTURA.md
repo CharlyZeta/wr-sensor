@@ -236,6 +236,8 @@ compresión día 8 + continuous aggregates = política TimescaleDB futura (spec 
   token del registry ante `401`; motivo de DLQ `REGISTRY_UNAVAILABLE` y endpoint
   interno `GET /api/ingestion/resiliencia` (sin `actuator`). Umbrales por default:
   5 fallos, 30 s abierto, 2 éxitos para cerrar, TTL 300 s (configurables).
+- **Métricas** (FEAT-0020, los 6 servicios): Actuator y Prometheus en un puerto de gestión interno
+  (`MANAGEMENT_PORT`, 9080 a 9085). Se mide en `infrastructure/`; tablero en RUNBOOK §11.
 - **alerting-service** (FEAT-0012): histéresis por **debounce temporal** (subida
   inmediata; bajada confirmada tras ventana `alerting.histeresis-segundos`;
   re-subida cancela); broadcast reactivo `Sinks` → WS `/ws/alertas`.
