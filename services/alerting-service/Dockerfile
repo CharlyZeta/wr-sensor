@@ -2,5 +2,7 @@
 FROM eclipse-temurin:25-jre
 WORKDIR /app
 COPY target/*.jar app.jar
+RUN useradd --system --uid 10001 app
+USER app
 EXPOSE 8083
 ENTRYPOINT ["java", "-jar", "app.jar"]
