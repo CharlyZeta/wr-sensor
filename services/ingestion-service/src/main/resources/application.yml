@@ -65,6 +65,10 @@ ingestion:
     version-soportada: ${INGESTION_SCHEMA_VERSION:1.0}
     tolerar-versiones-mayores: ${INGESTION_SCHEMA_TOLERAR_MAYORES:true}
 
+  # FEAT-0020 BR-004: cada cuánto se muestrea el outbox
+  metricas:
+    outbox-intervalo-ms: ${INGESTION_METRICAS_OUTBOX_INTERVALO_MS:15000}
+
   # FIX-0003: publisher de outbox (nunca hardcodeado; BR-004..BR-008)
   outbox:
     intervalo-ms: 1000
@@ -79,5 +83,19 @@ logging:
   level:
     com.wrsensor.ingestion: INFO
 
-
-
+# FEAT-0020 BR-001: health y prometheus en un puerto de gestión aparte (no publicado ni enrutado).
+management:
+  server:
+    port: ${MANAGEMENT_PORT:9085}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    distribution:
+      slo:
+        "[wrsensor.lectura.latencia]": ${INGESTION_METRICAS_LATENCIA_SLO:10ms,25ms,50ms,100ms,250ms,500ms,1s,2500ms,5s,10s,30s,60s,120s,300s}
+        "[wrsensor.persistencia.transaccion]": ${INGESTION_METRICAS_TRANSACCION_SLO:1ms,2500us,5ms,10ms,25ms,50ms,100ms,250ms,500ms,1s,2500ms,5s,10s}

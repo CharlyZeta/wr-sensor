@@ -412,6 +412,14 @@ perdía puntos en tres señales de cómo trabaja una persona detrás.
 - **Pendiente recomendado**: un job de CI que construya las imágenes y levante el Compose.
 - **Evidencia**: `contracts/FIX-0010.md`, auditoría `.sdd/runs/FIX-0010-20261225-212000.md`.
 
+### 2s. `FEAT-0020` (RESOLVED 2026-12-25) — Métricas y tablero de observabilidad
+
+- **Qué agrega**: métricas en los 6 servicios por un puerto de gestión interno, y un perfil opcional de Compose
+  con Prometheus, Grafana y un tablero versionado (RUNBOOK §11).
+- **Verificación en el stack limpio**: los 7 destinos activos y las 24 consultas del tablero con datos.
+- **Suites**: 421 unit + 136 IT = **557 backend** + 63 SPA = **620**.
+- **Evidencia**: `contracts/FEAT-0020.md`, ADR-0023, auditoría `.sdd/runs/FEAT-0020-20261225-230000.md`.
+
 ---
 
 ## 3. Pendiente — tabla detallada para continuar

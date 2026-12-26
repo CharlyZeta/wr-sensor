@@ -39,13 +39,13 @@ $env:IT_TIMESCALE_IMAGE = "timescale/timescaledb:latest-pg16"   # docker pull pr
 
 | Módulo | Unit/assert | ITs | Total |
 |---|---|---|---|
-| `sensor-registry` | 89 | 40 | 129 |
-| `data-simulator` | 20 | 1 | 21 |
-| `ingestion-service` | 88 | 33 | 121 |
-| `alerting-service` | 10 | 2 | 12 |
-| `query-api` | 33 | 8 | 41 |
-| `api-gateway` | 140 | 42 | 182 |
-| **Total** | **380** | **126** | **506** |
+| `sensor-registry` | 89 | 43 | 132 |
+| `data-simulator` | 23 | 1 | 24 |
+| `ingestion-service` | 102 | 40 | 142 |
+| `alerting-service` | 15 | 2 | 17 |
+| `query-api` | 39 | 8 | 47 |
+| `api-gateway` | 153 | 42 | 195 |
+| **Total** | **421** | **136** | **557** |
 | `web/` (SPA) | 63 | — | 63 |
 
 > Los `*IT` no corren en `./mvnw test` (surefire los excluye): se ejecutan con
@@ -599,7 +599,53 @@ el origen de los tiles tiene que estar en `img-src` (ver §9).
 > **NOTA:** el SPA construido se copia a `services/api-gateway/src/main/resources/static/` sólo si se
 > usa el flujo manual; esa carpeta es **generada** y no se versiona.
 
-## 11. Orquestación SDD-GL
+## 11. Métricas y tablero (FEAT-0020)
+
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.dev.yml --profile observabilidad up -d --build
+Invoke-RestMethod -Method Post http://localhost:8081/api/simulador/iniciar
+```
+
+El tablero está en <http://localhost:3000>, sin login y solo desde la misma máquina. El usuario `admin`
+usa `GRAFANA_ADMIN_PASSWORD` (default `localdev`). Sin `--profile observabilidad` el stack levanta igual
+que siempre. Para apagar todo hay que repetir el perfil: `docker compose --profile observabilidad down`.
+
+Los paneles del gateway dicen "sin tráfico" hasta que alguien lo usa: alcanza con abrir
+<http://localhost:8084> e iniciar sesión.
+
+Cada servicio expone `/actuator/health` y `/actuator/prometheus` en un puerto de gestión que no se publica
+al host. Se cambia con `MANAGEMENT_PORT`:
+
+| Servicio | Puerto | | Servicio | Puerto |
+|---|---|---|---|---|
+| `sensor-registry` | 9080 | | `alerting-service` | 9083 |
+| `data-simulator` | 9081 | | `api-gateway` | 9084 |
+| `query-api` | 9082 | | `ingestion-service` | 9085 |
+
+| Variable | Qué ajusta | Default |
+|---|---|---|
+| `INGESTION_METRICAS_OUTBOX_INTERVALO_MS` | Cada cuánto se cuenta el outbox | 15000 |
+| `INGESTION_METRICAS_LATENCIA_SLO` | Límites del histograma de latencia | 10 ms a 300 s |
+| `INGESTION_METRICAS_TRANSACCION_SLO` | Límites del histograma de la transacción | 1 ms a 10 s |
+| `GATEWAY_METRICAS_HTTP_SLO` | Límites del histograma HTTP del gateway | 5 ms a 10 s |
+
+Cómo leer los números:
+
+- **Latencia de punta a punta:** compara el reloj del simulador con el de `ingestion-service`. Solo vale con
+  los dos en el mismo host. Las lecturas con fecha posterior al commit no entran y suman en
+  `wrsensor_lectura_reloj_desfasado_total`.
+- **Percentiles:** son estimaciones dentro de los límites del histograma. Con pocas lecturas (el simulador
+  publica 6 cada 30 segundos) no representan el rendimiento del sistema.
+- **Resultados:** se cuentan entregas. Filas en `lectura` = `persistida` + `error_sensor`.
+- **Transacción:** incluye la espera de una conexión del pool.
+- **Antigüedad del outbox:** cuenta filas `PENDIENTE` y `ENVIANDO`. Las `FALLIDO` se ven en su propia serie:
+  ya agotaron los reintentos y harían crecer la antigüedad para siempre.
+- **Latencia del gateway:** excluye `/ws/**`, porque una sesión WebSocket figura como un pedido que dura lo
+  que dura la sesión.
+
+La lista completa de métricas está en `contracts/FEAT-0020.md`.
+
+## 12. Orquestación SDD-GL
 
 - Orquestador: `CLAUDE.md` (Claude Code) / `AGENTS.md` (Antigravity). Arranque: leer
   `contracts/[ID].md` → DRAFT/GATE → `sdd-gate`; APPROVED/LOOP → `sdd-loop`;

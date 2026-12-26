@@ -7,6 +7,8 @@ import com.wrsensor.ingestion.domain.LecturaEntrada;
 import com.wrsensor.ingestion.domain.RechazoLecturaException;
 import com.wrsensor.ingestion.infrastructure.config.IngestionProperties;
 import com.wrsensor.ingestion.infrastructure.config.ParticionesPlan;
+import com.wrsensor.ingestion.infrastructure.metrics.MetricasIngesta;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
@@ -24,6 +26,7 @@ import reactor.rabbitmq.Receiver;
 import reactor.rabbitmq.Sender;
 
 import java.nio.charset.StandardCharsets;
+import java.time.Clock;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
@@ -58,6 +61,7 @@ public class LecturasRabbitConsumer {
     private final IngestorLecturas ingestor;
     private final RegistroEsquema registroEsquema;
     private final IngestionProperties props;
+    private final MetricasIngesta metricas;
 
     private final reactor.core.Disposable.Composite suscripciones = Disposables.composite();
     private volatile ParticionesPlan plan;
@@ -65,12 +69,20 @@ public class LecturasRabbitConsumer {
     @org.springframework.beans.factory.annotation.Autowired
     public LecturasRabbitConsumer(Sender sender, Receiver receiver,
                                   IngestorLecturas ingestor, RegistroEsquema registroEsquema,
-                                  IngestionProperties props) {
+                                  IngestionProperties props, MetricasIngesta metricas) {
         this.sender = sender;
         this.receiver = receiver;
         this.ingestor = ingestor;
         this.registroEsquema = registroEsquema;
         this.props = props;
+        this.metricas = metricas;
+    }
+
+    /** Conveniencia (tests): métricas en un registro en memoria. */
+    public LecturasRabbitConsumer(Sender sender, Receiver receiver, IngestorLecturas ingestor,
+                                  RegistroEsquema registroEsquema, IngestionProperties props) {
+        this(sender, receiver, ingestor, registroEsquema, props,
+                new MetricasIngesta(new SimpleMeterRegistry(), Clock.systemUTC()));
     }
 
     /** Conveniencia (tests): usa la política de schema por default de la configuración. */
@@ -167,14 +179,17 @@ public class LecturasRabbitConsumer {
             log.warn("[ingestion] ninguna particion asignada: no hay consumers");
             return Flux.empty();
         }
+        // FEAT-0020 BR-002: series en 0 antes de la primera entrega
+        colas.forEach(cola -> metricas.registrarParticion(p.colas().indexOf(cola)));
         // un consumer por partición, en paralelo entre particiones y secuencial dentro
         // de cada una (concatMap dentro de consumirParticion) — BR-002/BR-005.
-        return Flux.fromIterable(colas).flatMap(this::consumirParticion);
+        return Flux.fromIterable(colas)
+                .flatMap(cola -> consumirParticion(cola, p.colas().indexOf(cola)));
     }
 
-    private Flux<Void> consumirParticion(String cola) {
+    private Flux<Void> consumirParticion(String cola, int particion) {
         return receiver.consumeManualAck(cola, new ConsumeOptions().qos(1))
-                .concatMap(d -> procesar(d).then(Mono.<Void>fromRunnable(() -> ack(d))))
+                .concatMap(d -> procesar(d, particion).then(Mono.<Void>fromRunnable(() -> ack(d))))
                 .doOnError(err -> log.error("[ingestion] particion {} detenida: {}",
                         cola, err.getMessage()))
                 // una partición caída no debe tumbar el resto: los mensajes no ackeados
@@ -182,21 +197,24 @@ public class LecturasRabbitConsumer {
                 .onErrorResume(err -> Mono.empty());
     }
 
-    private Mono<Void> procesar(AcknowledgableDelivery d) {
+    private Mono<Void> procesar(AcknowledgableDelivery d, int particion) {
         Mono<Void> trabajo = Mono.defer(() -> {
             // FIX-0006 BR-006: la versión del schema se valida ANTES de procesar; un rechazo
             // (versión inválida o no soportada sin tolerancia) viaja como RechazoLecturaException
             // y termina en la DLQ sin tocar el resto de la cola.
             LecturaEntrada lectura = parseLectura(d.getBody());
             registroEsquema.validar(lectura.esquemaVersion());
-            return ingestor.procesar(lectura).then();
+            return ingestor.procesar(lectura)
+                    .doOnNext(r -> metricas.procesada(particion, lectura.timestamp(),
+                            r.duplicado(), r.calidad()))
+                    .then();
         });
         return trabajo
-                .onErrorResume(RechazoLecturaException.class, e -> rechazar(d, e.motivo))
-                .onErrorResume(e -> rechazar(d, RechazoLecturaException.INFRA_ERROR));
+                .onErrorResume(RechazoLecturaException.class, e -> rechazar(d, particion, e.motivo))
+                .onErrorResume(e -> rechazar(d, particion, RechazoLecturaException.INFRA_ERROR));
     }
 
-    private Mono<Void> rechazar(AcknowledgableDelivery d, String motivo) {
+    private Mono<Void> rechazar(AcknowledgableDelivery d, int particion, String motivo) {
         log.warn("[ingestion] lectura rechazada motivo={}: {}", motivo,
                 new String(d.getBody(), StandardCharsets.UTF_8));
         AMQP.BasicProperties propsMsg = new AMQP.BasicProperties.Builder()
@@ -204,7 +222,9 @@ public class LecturasRabbitConsumer {
                 .headers(java.util.Map.of("x-rechazo", motivo.getBytes(StandardCharsets.UTF_8)))
                 .build();
         return sender.send(Mono.just(new OutboundMessage(props.lecturas().dlx(), "",
-                propsMsg, d.getBody())));
+                propsMsg, d.getBody())))
+                // FEAT-0020 BR-002: se cuenta solo si la DLQ recibió el mensaje
+                .doOnSuccess(v -> metricas.rechazada(particion, motivo));
     }
 
     private void ack(AcknowledgableDelivery d) {

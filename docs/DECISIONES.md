@@ -336,3 +336,20 @@ el id del código (cambia una regla de FEAT-0001 en producción por una necesida
 `infra/contratos/sensores-dev.csv` y un test de cada lado. Los rangos y la histéresis son valores de
 demo, no umbrales oficiales. Un sensor previo con el mismo código y otro id no se corrige solo: hay
 que reiniciar los datos de desarrollo (RUNBOOK §4).
+
+## ADR-0023 · Actuator y Prometheus en un puerto de gestión aislado (FEAT-0020)
+**Contexto:** FIX-0007 descartó `actuator` y Micrometer porque no estaban en ningún servicio y expuso el
+circuito por un endpoint propio. Eso no alcanza para la prueba de carga: hacen falta tasas, percentiles y
+profundidad de colas a lo largo del tiempo.
+**Decisión (Gate aprobado por el humano 2026-12-25):** se revierte ese descarte. Los 6 servicios usan Actuator
+con el registro de Prometheus, en un puerto de gestión que Compose no publica. Se mide en infraestructura:
+`domain` y `application` no conocen Micrometer. Prometheus y Grafana van en un perfil opcional.
+**Se rompió por:** en WebFlux el contexto de gestión hereda las rutas y los filtros de la aplicación, así que
+ese puerto también respondía el SPA, el proxy del gateway y los WebSocket. Lo encontró un test.
+`AislamientoGestionConfig` deja pasar solo los endpoints expuestos y responde 404 al resto.
+**Alternativas descartadas:** ampliar `GET /api/ingestion/resiliencia` (sin histogramas ni historia);
+una métrica por sensor (la cantidad de series crecería con los sensores); medir en `IngestorLecturas`
+(no ve los rechazos por formato y metería Micrometer en `application`).
+**Consecuencias:** dos dependencias más en cada servicio y una clase repetida en 4 módulos, porque no hay una
+librería común. La latencia de punta a punta solo vale con todo en el mismo host. El endpoint de FIX-0007 se
+mantiene.

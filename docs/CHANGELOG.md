@@ -15,6 +15,20 @@ Solo herramientas de proceso: no cambia código ni tests de los servicios.
 - Los contracts en `DRAFT` ahora piden `## User Story` y los supuestos resueltos, con un máximo de
   7 BR, 8 AC, 5 AF y 9 pasos.
 
+## [FEAT-0020] — 2026-12-25 — Métricas de los servicios y tablero de observabilidad
+
+`contracts/FEAT-0020.md` (22/22 ✅) · auditoría `.sdd/runs/FEAT-0020-20261225-230000.md` · ADR-0023.
+Suite: **557 tests backend** (421 unit/assert + 136 IT), 51 nuevos.
+
+**Agregado:**
+- Los 6 servicios exponen `health` y `prometheus` en un puerto de gestión que no se publica al host.
+- `ingestion-service`: entregas por resultado y motivo, latencia hasta el commit, duración de la transacción,
+  circuito, caché y outbox.
+- `api-gateway`: `429` por clase de límite. `query-api` y `alerting-service`: sesiones WebSocket abiertas.
+- Perfil opcional `observabilidad` con Prometheus, Grafana y un tablero que funciona sin configurar nada.
+
+**Dependencias nuevas:** `spring-boot-starter-actuator` y `micrometer-registry-prometheus`.
+
 ## [Sin versión] — 2026-12-25 — Contraseñas y usuario de los contenedores
 
 Hallazgos de SonarCloud (`S2068` y `S6471`). Sin cambios en el código de los servicios.

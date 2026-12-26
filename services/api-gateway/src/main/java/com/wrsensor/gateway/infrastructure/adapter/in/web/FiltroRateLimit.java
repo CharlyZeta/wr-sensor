@@ -5,6 +5,9 @@ import com.wrsensor.gateway.domain.Limite;
 import com.wrsensor.gateway.domain.RateLimiterEnMemoria;
 import com.wrsensor.gateway.domain.TablaRutas;
 import com.wrsensor.gateway.domain.TokenBucket;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.Ordered;
@@ -19,6 +22,7 @@ import reactor.core.publisher.Mono;
 import java.time.Clock;
 import java.time.Instant;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
  * Rate limiting (FEAT-0007 BR-003/BR-004/BR-005/BR-006): resuelve la ruta por método+path,
@@ -36,24 +40,39 @@ public class FiltroRateLimit implements WebFilter {
     private final RateLimiterEnMemoria limiter;
     private final boolean confiarForwardedFor;
     private final Clock reloj;
+    /** FEAT-0020 BR-005: 429 por clase de límite (una serie en 0 por clase configurada). */
+    private final Map<String, Counter> rechazos;
 
     @org.springframework.beans.factory.annotation.Autowired
     public FiltroRateLimit(TablaRutas tabla, Map<String, Limite> clasesLimite,
                            RateLimiterEnMemoria limiter,
-                           com.wrsensor.gateway.infrastructure.config.GatewayProperties props) {
+                           com.wrsensor.gateway.infrastructure.config.GatewayProperties props,
+                           MeterRegistry registro) {
         this(tabla, clasesLimite, limiter,
                 props.rateLimit() != null && props.rateLimit().confiarForwardedForOrDefault(),
-                Clock.systemUTC());
+                Clock.systemUTC(), registro);
     }
 
     /** Constructor con reloj inyectado (tests). */
     public FiltroRateLimit(TablaRutas tabla, Map<String, Limite> clasesLimite,
                            RateLimiterEnMemoria limiter, boolean confiarForwardedFor, Clock reloj) {
+        this(tabla, clasesLimite, limiter, confiarForwardedFor, reloj, new SimpleMeterRegistry());
+    }
+
+    private FiltroRateLimit(TablaRutas tabla, Map<String, Limite> clasesLimite,
+                            RateLimiterEnMemoria limiter, boolean confiarForwardedFor, Clock reloj,
+                            MeterRegistry registro) {
         this.tabla = tabla;
         this.clases = clasesLimite;
         this.limiter = limiter;
         this.confiarForwardedFor = confiarForwardedFor;
         this.reloj = reloj;
+        this.rechazos = clasesLimite.keySet().stream().collect(Collectors.toMap(
+                clase -> clase,
+                clase -> Counter.builder("wrsensor.gateway.rate.limit")
+                        .description("Pedidos rechazados con 429 por clase de límite")
+                        .tag("clase", clase)
+                        .register(registro)));
     }
 
     @Override
@@ -77,6 +96,7 @@ public class FiltroRateLimit implements WebFilter {
         headers.set("X-RateLimit-Remaining", String.valueOf(veredicto.restante()));
 
         if (!veredicto.permitido()) {
+            rechazos.get(ruta.claseLimite()).increment();
             headers.set("Retry-After", String.valueOf(veredicto.retryAfterSegundos()));
             log.warn("[gateway] rate limit excedido ruta={} clase={} ip={} retry-after={}s",
                     ruta.id(), ruta.claseLimite(), ipDe(exchange), veredicto.retryAfterSegundos());

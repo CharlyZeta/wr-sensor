@@ -42,6 +42,7 @@ de `contracts/*.md` y audits `.sdd/runs/`.
 | FEAT-0018 | CI real por servicio + wrapper + Quickstart reproducible | 2026-10-23 | 2026-10-23 | ✅ 7/7 | Workflow `.github/workflows/maven-build.yml` · `FEAT0018CiDocsTest` (7) |
 | FEAT-0019 | Credenciales dev, README bilingüe y registro de decisiones | 2026-10-26 | 2026-10-26 | ✅ 8/8 | `README.md` + `README.es.md` · `FEAT0019DocsTest` (7) |
 | FIX-0010 | Flujo de punta a punta: jar del gateway, puertos, `REGISTRY_URL` y seed de sensores | 2026-12-25 | 2026-12-25 | ✅ 21/21 | Unit (8 gateway + 1 simulador) · IT registry (6) · corrida real del stack |
+| FEAT-0020 | Métricas de los 6 servicios y tablero de observabilidad | 2026-12-25 | 2026-12-25 | ✅ 22/22 | Unit (41) · IT (7 ingestion + 3 registry) · corrida real del stack |
 
 > FEAT-0001: completado en sesiones previas (bitácora). FEAT-0002 quedó
 > interrumpido en Main Flow ⏳ y se reanudó/cerró el 2026-09-09.
@@ -55,14 +56,14 @@ de `contracts/*.md` y audits `.sdd/runs/`.
 
 | Módulo | Clases unit/assert | ITs | Detalle |
 |---|---|---|---|
-| `sensor-registry` | 89 | 40 (7 ITs) | BR/AC/AF por contract + e2e FEAT-0001..0006 · `FIX0010SeedSensoresIT` 6 |
-| `data-simulator` | 20 | 1 | `ValorSinteticoTest` 3 · `LecturaJsonTest` 4 · `SimuladorServiceTest` 9 · `FIX0006SimuladorTest` 3 · `FIX0010ContratoIdsTest` 1 |
-| `ingestion-service` | 88 | 33 | `RangoFisicoEvaluadorTest` 5 · `IngestorLecturasTest` 17 · `SeveridadEvaluadorTest` 3 · `ParticionesPlanTest` 7 · `FIX0005ConsumerTest` 9 · `FIX0005DocsTest` 4 · `FIX0006EsquemaTest` 6 · `FIX0006ParseoTest` 8 · `FIX0006SecuenciaTest` 5 · `FIX0006DocsTest` 4 · `CircuitoResilienciaTest` 5 · `FIX0007ResilienciaTest` 10 · `FIX0007ObservabilidadTest` 2 · `FIX0007DocsTest` 3 · ITs (FEAT-0011 + FIX-0003 + FIX-0004 + FIX-0005 + FIX-0006 + FIX-0007) |
-| `alerting-service` | 10 | 2 | `GestorAlertasTest` 6 · `EventoParseTest` 1 · `FIX0002AcTest` 3 |
-| `query-api` | 33 | 8 | `CursorLecturasTest` 2 · `QueryServiceTest` 5 · `FIX0006RealtimeTest` 4 · `FEAT0008ResumenTest` 7 · `FEAT0008RegistryAdapterTest` 15 · ITs (`FEAT0013MainFlowIT` 1 + `FEAT0008ResumenIT` 7) |
-| `api-gateway` | 140 | 42 | `TablaRutasTest` 9 · `RateLimiterTest` 7 · `FiltroRateLimitTest` 6 · `ConfiguracionGatewayTest` 5 · `CorrelacionTest` 4 · `VerificadorJwtTest` 7 · `AutenticadorWsTest` 8 · `FiltroCorsTest` 11 · `FEAT0008DocsTest` 11 · `FIX0009DocsTest` 8 · `FEAT0017DocsTest` 6 · `FEAT0018CiDocsTest` 7 · `FEAT0019DocsTest` 7 · `FIX0010DespliegueTest` 8 · ITs (`FEAT0007MainFlowIT` 16 + `FEAT0008MainFlowIT` 13 + `FEAT0009HostingIT` 5 + `FIX0008MainFlowIT` 8) |
+| `sensor-registry` | 89 | 43 (8 ITs) | BR/AC/AF por contract + e2e FEAT-0001..0006 · `FIX0010SeedSensoresIT` 6 · `FEAT0020GestionIT` 3 |
+| `data-simulator` | 23 | 1 | `ValorSinteticoTest` 3 · `LecturaJsonTest` 4 · `SimuladorServiceTest` 9 · `FIX0006SimuladorTest` 3 · `FIX0010ContratoIdsTest` 1 · `FEAT0020GestionTest` 3 |
+| `ingestion-service` | 102 | 40 | `RangoFisicoEvaluadorTest` 5 · `IngestorLecturasTest` 17 · `SeveridadEvaluadorTest` 3 · `ParticionesPlanTest` 7 · `FIX0005ConsumerTest` 9 · `FIX0005DocsTest` 4 · `FIX0006EsquemaTest` 6 · `FIX0006ParseoTest` 8 · `FIX0006SecuenciaTest` 5 · `FIX0006DocsTest` 4 · `CircuitoResilienciaTest` 5 · `FIX0007ResilienciaTest` 10 · `FIX0007ObservabilidadTest` 2 · `FIX0007DocsTest` 3 · `FEAT0020MetricasTest` 9 · `FEAT0020ConsumerTest` 3 · `FEAT0020ArquitecturaTest` 2 · ITs (FEAT-0011 + FIX-0003 + FIX-0004 + FIX-0005 + FIX-0006 + FIX-0007 + FEAT-0020) |
+| `alerting-service` | 15 | 2 | `GestorAlertasTest` 6 · `EventoParseTest` 1 · `FIX0002AcTest` 3 · `FEAT0020GestionYSesionesTest` 5 |
+| `query-api` | 39 | 8 | `CursorLecturasTest` 2 · `QueryServiceTest` 5 · `FIX0006RealtimeTest` 4 · `FEAT0008ResumenTest` 7 · `FEAT0008RegistryAdapterTest` 15 · `FEAT0020GestionYSesionesTest` 6 · ITs (`FEAT0013MainFlowIT` 1 + `FEAT0008ResumenIT` 7) |
+| `api-gateway` | 153 | 42 | `TablaRutasTest` 9 · `RateLimiterTest` 7 · `FiltroRateLimitTest` 6 · `ConfiguracionGatewayTest` 5 · `CorrelacionTest` 4 · `VerificadorJwtTest` 7 · `AutenticadorWsTest` 8 · `FiltroCorsTest` 11 · `FEAT0008DocsTest` 11 · `FIX0009DocsTest` 8 · `FEAT0017DocsTest` 6 · `FEAT0018CiDocsTest` 7 · `FEAT0019DocsTest` 7 · `FIX0010DespliegueTest` 8 · `FEAT0020GatewayTest` 6 · `FEAT0020ObservabilidadTest` 7 · ITs (`FEAT0007MainFlowIT` 16 + `FEAT0008MainFlowIT` 13 + `FEAT0009HostingIT` 5 + `FIX0008MainFlowIT` 8) |
 
-**Total: 380 unit/assert + 126 ITs = 506 verdes** (backend) **+ 63 tests del SPA** (`web/`, Vitest+RTL+MSW) (JUnit 5, AssertJ, StepVerifier,
+**Total: 421 unit/assert + 136 ITs = 557 verdes** (backend) **+ 63 tests del SPA** (`web/`, Vitest+RTL+MSW) (JUnit 5, AssertJ, StepVerifier,
 WebTestClient, Testcontainers). Los `*IT` se corren con `./mvnw -o test -Dtest='*IT'` desde
 `services/` (los de `api-gateway` no necesitan Docker: usan downstreams stub en proceso) y en CI
 corren en el job `integration-tests` de [`.github/workflows/maven-build.yml`](../.github/workflows/maven-build.yml),

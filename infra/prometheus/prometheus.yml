@@ -1,0 +1,45 @@
+# FEAT-0020: destinos de Prometheus. Todos se consultan por la red interna de Compose.
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: sensor-registry
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["sensor-registry:9080"]
+
+  - job_name: data-simulator
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["data-simulator:9081"]
+
+  - job_name: query-api
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["query-api:9082"]
+
+  - job_name: alerting-service
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["alerting-service:9083"]
+
+  - job_name: api-gateway
+    metrics_path: /actuator/prometheus
+    static_configs:
+      - targets: ["api-gateway:9084"]
+
+  # Por DNS: con `--scale ingestion-service=N` aparece un destino por replica.
+  - job_name: ingestion-service
+    metrics_path: /actuator/prometheus
+    dns_sd_configs:
+      - names: ["ingestion-service"]
+        type: A
+        port: 9085
+
+  # Profundidad cola por cola (el /metrics comun solo trae totales).
+  - job_name: rabbitmq
+    metrics_path: /metrics/detailed
+    params:
+      family: [queue_coarse_metrics]
+    static_configs:
+      - targets: ["rabbitmq:15692"]

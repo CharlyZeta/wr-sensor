@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/CharlyZeta/wr-sensor/actions/workflows/maven-build.yml"><img src="https://img.shields.io/github/actions/workflow/status/CharlyZeta/wr-sensor/maven-build.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
-  <a href="docs/REGISTRO-SDD.md"><img src="https://img.shields.io/badge/tests-506%20passed-brightgreen?style=flat-square" alt="Tests 506 passed" /></a>
+  <a href="docs/REGISTRO-SDD.md"><img src="https://img.shields.io/badge/tests-557%20passed-brightgreen?style=flat-square" alt="Tests 557 passed" /></a>
   <img src="https://img.shields.io/badge/Java-25-orange?style=flat-square" alt="Java 25" />
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1%20WebFlux-green?style=flat-square" alt="Spring Boot 4.1" />
   <img src="https://img.shields.io/badge/TimescaleDB-Time%20Series-blue?style=flat-square" alt="TimescaleDB" />
@@ -21,7 +21,7 @@ Water level monitoring platform for the Paraná and Salado rivers (Santa Fe, Arg
 (`contracts/FEAT-*.md` / `FIX-*.md`) that goes through a human approval Gate (HO-Gate) and then an
 autonomous implementation + test Loop until `RESOLVED`.
 
-> Status as of **2026-12-25**: 29 work items closed (19 FEAT + 10 FIX).
+> Status as of **2026-12-25**: 30 work items closed (20 FEAT + 10 FIX).
 
 ---
 
@@ -123,9 +123,10 @@ sensor-registry: CRUD + auth JWT (fuente de config) · query-api: histórico key
 
 Highlights: **non-blocking end to end** (no JPA, no `.block()` in production), **keyset** pagination
 (never OFFSET), retries/DLQ configurable in `application.yml`, tests traceable to the contracts
-(BR/AC/AF) — **569 passing** in total: **506 tests** for the backend (JUnit 5; integration tests on
+(BR/AC/AF) — **620 passing** in total: **557 tests** for the backend (JUnit 5; integration tests on
 Testcontainers — the gateway ones use stub downstreams) **+ 63 for the SPA** (`web/`, Vitest + RTL +
 MSW). A single entry point with **configurable CORS and authenticated WebSocket** (`FEAT-0008`).
+Metrics for every service and an optional **Prometheus + Grafana** dashboard (`FEAT-0020`, RUNBOOK §11).
 Full detail: `docs/ARQUITECTURA.md`; decisions in `docs/DECISIONES.md`.
 
 ## 3. Documentation (index)
@@ -181,9 +182,10 @@ Full detail: `docs/ARQUITECTURA.md`; decisions in `docs/DECISIONES.md`.
 | `FEAT-0018` | Real per-service CI + wrapper + reproducible quickstart | ✅ RESOLVED | docs 7 |
 | `FEAT-0019` | Dev credentials, bilingual README and decisions log | ✅ RESOLVED | docs 8 |
 | `FIX-0010` | End-to-end flow on the real stack: ports, gateway image and dev sensor seed | ✅ RESOLVED | 9 · IT 6 |
+| `FEAT-0020` | Service metrics and Grafana dashboard | ✅ RESOLVED | 41 · IT 10 |
 
-**Green suites:** `sensor-registry` 129 · `data-simulator` 21 · `ingestion-service` 121 ·
-`alerting-service` 12 · `query-api` 41 · `api-gateway` 182 → **506 tests** for the backend (JUnit 5;
+**Green suites:** `sensor-registry` 132 · `data-simulator` 24 · `ingestion-service` 142 ·
+`alerting-service` 17 · `query-api` 47 · `api-gateway` 195 → **557 tests** for the backend (JUnit 5;
 integration tests on Testcontainers — the gateway ones use stub downstreams) **+ 63 for the SPA**
 (`web/`, Vitest + RTL + MSW). The full suite (unit **and** integration) runs on GitHub Actions with
 one matrix entry per service: [`.github/workflows/maven-build.yml`](.github/workflows/maven-build.yml).

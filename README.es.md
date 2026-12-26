@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="https://github.com/CharlyZeta/wr-sensor/actions/workflows/maven-build.yml"><img src="https://img.shields.io/github/actions/workflow/status/CharlyZeta/wr-sensor/maven-build.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
-  <a href="docs/REGISTRO-SDD.md"><img src="https://img.shields.io/badge/tests-506%20passed-brightgreen?style=flat-square" alt="Tests 506 passed" /></a>
+  <a href="docs/REGISTRO-SDD.md"><img src="https://img.shields.io/badge/tests-557%20passed-brightgreen?style=flat-square" alt="Tests 557 passed" /></a>
   <img src="https://img.shields.io/badge/Java-25-orange?style=flat-square" alt="Java 25" />
   <img src="https://img.shields.io/badge/Spring%20Boot-4.1%20WebFlux-green?style=flat-square" alt="Spring Boot 4.1" />
   <img src="https://img.shields.io/badge/TimescaleDB-Time%20Series-blue?style=flat-square" alt="TimescaleDB" />
@@ -22,7 +22,7 @@ con **Spec-Driven Development Gate/Loop (SDD-GL)**. Cada funcionalidad nace como
 humana (HO-Gate) y luego un Loop autónomo de implementación + tests hasta
 `RESOLVED`.
 
-> Estado al **2026-12-25**: 29 Work Items cerrados (19 FEAT + 10 FIX).
+> Estado al **2026-12-25**: 30 Work Items cerrados (20 FEAT + 10 FIX).
 
 ---
 
@@ -126,8 +126,9 @@ sensor-registry: CRUD + auth JWT (fuente de config) · query-api: histórico key
 
 Características: **cero bloqueante** (sin JPA ni `.block()` en producción),
 paginación **keyset** (nunca OFFSET), reintentos/DLQ configurables en
-`application.yml`, tests trazables a los contracts (BR/AC/AF) — **569 verdes** (506 backend + 63 del SPA).
+`application.yml`, tests trazables a los contracts (BR/AC/AF) — **620 verdes** (557 backend + 63 del SPA).
 Punto de entrada único con **CORS configurable y WebSocket autenticado** (`FEAT-0008`).
+Métricas de cada servicio y un tablero opcional con **Prometheus y Grafana** (`FEAT-0020`, RUNBOOK §11).
 Detalle completo: `docs/ARQUITECTURA.md` y decisiones en `docs/DECISIONES.md`.
 
 ## 3. Documentación (índice)
@@ -183,9 +184,10 @@ Detalle completo: `docs/ARQUITECTURA.md` y decisiones en `docs/DECISIONES.md`.
 | `FEAT-0018` | CI real por servicio + wrapper + quickstart reproducible | ✅ RESOLVED | docs 7 |
 | `FEAT-0019` | Credenciales dev, README bilingüe y registro de decisiones | ✅ RESOLVED | docs 8 |
 | `FIX-0010` | Flujo de punta a punta en el stack real: puertos, imagen del gateway y seed de sensores de desarrollo | ✅ RESOLVED | 9 · IT 6 |
+| `FEAT-0020` | Métricas de los servicios y tablero de Grafana | ✅ RESOLVED | 41 · IT 10 |
 
-**Suites verdes:** `sensor-registry` 129 · `data-simulator` 21 · `ingestion-service` 121 ·
-`alerting-service` 12 · `query-api` 41 · `api-gateway` 182 → **506 tests** del backend (JUnit 5; ITs
+**Suites verdes:** `sensor-registry` 132 · `data-simulator` 24 · `ingestion-service` 142 ·
+`alerting-service` 17 · `query-api` 47 · `api-gateway` 195 → **557 tests** del backend (JUnit 5; ITs
 con Testcontainers — los del gateway usan downstreams stub) **+ 63 del SPA** (`web/`, Vitest + RTL +
 MSW). La suite completa (unitaria **y** de integración) corre en GitHub Actions con una matriz por
 servicio: [`.github/workflows/maven-build.yml`](.github/workflows/maven-build.yml). Detalle por

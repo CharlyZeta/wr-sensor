@@ -21,7 +21,7 @@ Lo que hace que esto no sea un juguete son cinco decisiones que no se ven en la 
 3. **Sobrevive a un corte del mensajero.** Si el servicio que reparte los mensajes falla, la ingesta
    reintenta con espera creciente y guarda lo que no pudo entregar para reintentarlo después.
 4. **No miente con el estado.** La ingesta expone el estado de su conexión con el registro de sensores; el semáforo del repo (CI) corre
-   los 506 tests del backend en cada cambio, incluidos los que necesitan base de datos y cola reales.
+   los 557 tests del backend en cada cambio, incluidos los que necesitan base de datos y cola reales.
 5. **Se puede auditar.** Cada funcionalidad tiene su contrato escrito antes del código y su registro
    de ejecución con los comandos y resultados reales.
 

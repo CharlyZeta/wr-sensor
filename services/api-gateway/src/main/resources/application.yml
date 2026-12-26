@@ -116,3 +116,19 @@ gateway:
 logging:
   level:
     com.wrsensor.gateway: INFO
+
+# FEAT-0020 BR-001: health y prometheus en un puerto de gestión aparte (no publicado ni enrutado).
+management:
+  server:
+    port: ${MANAGEMENT_PORT:9084}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
+  metrics:
+    distribution:
+      slo:
+        "[http.server.requests]": ${GATEWAY_METRICAS_HTTP_SLO:5ms,10ms,25ms,50ms,100ms,250ms,500ms,1s,2500ms,5s,10s}

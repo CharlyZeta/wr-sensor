@@ -25,3 +25,15 @@ alerting:
 logging:
   level:
     com.wrsensor.alerting: INFO
+
+# FEAT-0020 BR-001: health y prometheus en un puerto de gestión aparte (no publicado ni enrutado).
+management:
+  server:
+    port: ${MANAGEMENT_PORT:9083}
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+  endpoint:
+    health:
+      show-details: never
